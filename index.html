@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#FCEBCB">
+<meta name="description" content="🧧 2027 정미년 붉은 양의 해! 소원을 고르고 복주머니를 흔들어 나만의 행운 부적을 뽑아보세요.">
+<meta property="og:title" content="🧧 2027 새해 대박 운세 · 나만의 부적 뽑기">
+<meta property="og:description" content="복주머니를 흔들고 부적 카드 3장 중 한 장을 골라 2027년 행운 부적을 저장해 보세요!">
+<meta property="og:type" content="website">
+<title>🧧 2027 새해 대박 운세 · 나만의 부적 뽑기</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HG5PGE2VM8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HG5PGE2VM8');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&family=Noto+Sans+TC:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6E6; --cream2:#FBE8C8; --paper:#FFFBF2;
+  --gold:#E8B923; --gold-d:#B8860B; --gold-l:#FFE08A;
+  --coral:#E8503A; --coral-d:#B62E20; --red:#C62828; --red-d:#8E1B1B;
+  --ink:#3E2415; --ink2:#6B3A12; --muted:#9A6B3F;
+  --line:#E7C08D;
+  --font-title:'Jua','Noto Sans KR','Noto Sans JP','Noto Sans TC','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-body:'Noto Sans KR','Noto Sans JP','Noto Sans TC','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+html[lang="ja"]{--font-title:'Noto Sans JP','Jua','Noto Sans KR','Malgun Gothic',sans-serif; --font-body:'Noto Sans JP','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang^="zh"]{--font-title:'Noto Sans TC','Jua','Noto Sans KR','Malgun Gothic',sans-serif; --font-body:'Noto Sans TC','Noto Sans KR','Malgun Gothic',sans-serif;}
+html[lang="ja"] .title, html[lang^="zh"] .title, html[lang="ja"] .draw-title, html[lang^="zh"] .draw-title,
+html[lang="ja"] .res-title, html[lang^="zh"] .res-title, html[lang="ja"] .fortune-title, html[lang^="zh"] .fortune-title,
+html[lang="ja"] .btn-primary, html[lang^="zh"] .btn-primary, html[lang="ja"] .btn-ghost, html[lang^="zh"] .btn-ghost,
+html[lang="ja"] .kicker, html[lang^="zh"] .kicker, html[lang="ja"] .cat-btn b, html[lang^="zh"] .cat-btn b,
+html[lang="ja"] .chip b, html[lang^="zh"] .chip b, html[lang="ja"] .logo, html[lang^="zh"] .logo,
+html[lang="ja"] .ring-score b, html[lang^="zh"] .ring-score b, html[lang="ja"] .back-fu, html[lang^="zh"] .back-fu,
+html[lang="ja"] .draw-cat, html[lang^="zh"] .draw-cat, html[lang="ja"] .home-mini, html[lang^="zh"] .home-mini{font-weight:800;}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0; padding:0;}
+body{
+  background:#3a1210 radial-gradient(1200px 600px at 50% 0%, #6e2118 0%, #2a0f0c 70%);
+  font-family:var(--font-body); color:var(--ink);
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;}
+#app{
+  position:relative; max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh;
+  background:linear-gradient(180deg,#FFF7E8 0%,#FCEBCB 55%,#F6D9AC 100%);
+  box-shadow:0 0 60px rgba(0,0,0,.45); overflow-x:hidden; padding-bottom:34px;
+}
+#app::before{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(260px 200px at 92% 4%, rgba(232,185,35,.22), transparent 70%),
+    radial-gradient(240px 220px at 4% 16%, rgba(232,80,58,.12), transparent 70%),
+    radial-gradient(300px 240px at 96% 46%, rgba(232,185,35,.14), transparent 70%);
+}
+.topbar{
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:9px 12px; background:rgba(255,247,232,.94); backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(231,192,141,.75);
+}
+.logo{font-family:var(--font-title); font-size:17px; color:#B62E20; letter-spacing:.2px; white-space:nowrap;}
+.lang-switch{display:flex; gap:3px; background:#FBE8C8; border:1px solid #E7C08D; border-radius:999px; padding:3px;}
+.lang-btn{
+  border:0; background:transparent; padding:5px 8px; border-radius:999px; font-size:11.5px; font-weight:700;
+  color:#8E4A15; cursor:pointer; white-space:nowrap; line-height:1.2;
+}
+.lang-btn.active{background:linear-gradient(180deg,#E8503A,#C62828); color:#fff; box-shadow:0 2px 6px rgba(198,40,40,.35);}
+@media (max-width:380px){ .lang-btn{font-size:10.5px; padding:4px 6px;} .logo{font-size:15px;} }
+
+main{position:relative; z-index:1;}
+.screen{display:none; padding:12px 18px 8px;}
+.screen.active{display:block; animation:screenIn .32s ease;}
+@keyframes screenIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+/* ===== start ===== */
+.hero{position:relative; text-align:center; margin-top:2px;}
+.floaties{position:absolute; inset:-6px 0 auto 0; height:230px; pointer-events:none;}
+.floaties span{position:absolute; font-size:22px; opacity:.85; animation:floaty 3.6s ease-in-out infinite;}
+.f1{left:8%; top:18%;} .f2{right:8%; top:8%; font-size:30px; animation-delay:.5s;}
+.f3{left:15%; top:70%; font-size:18px; animation-delay:1s;} .f4{right:14%; top:66%; animation-delay:1.4s;}
+.f5{right:24%; top:36%; font-size:18px; animation-delay:.8s;}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-9px) rotate(5deg);}}
+.hero-sheep{width:252px; margin:0 auto; filter:drop-shadow(0 10px 12px rgba(140,50,20,.18));}
+.sheep-svg{display:block; width:100%; height:auto;}
+.kicker{
+  display:inline-block; background:#FDECEC; border:1px solid #F3B7AE; color:#B62E20; font-weight:800;
+  font-size:12.5px; padding:5px 12px; border-radius:999px; line-height:1.35;
+}
+.kicker.center{display:inline-block; margin:0 auto;}
+.title{
+  font-family:var(--font-title); font-size:34px; line-height:1.16; margin:10px 0 6px; color:#B62E20;
+  letter-spacing:-.5px; text-shadow:0 2px 0 #FFE7A6;
+}
+.title .t2{color:#C62828;}
+.subtitle{font-size:13.5px; color:#7B4A1F; font-weight:600; margin:0 0 12px; line-height:1.5;}
+.panel{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:22px; padding:14px 14px 16px;
+  box-shadow:0 6px 18px rgba(120,60,20,.10);
+}
+.field-label{display:block; font-weight:800; font-size:13px; color:#8E4A15; margin:2px 0 7px;}
+.cat-label{margin-top:14px;}
+#nickname{
+  width:100%; border:1.5px solid var(--line); background:var(--cream); border-radius:14px;
+  padding:12px 14px; font-size:16px; font-weight:700; color:var(--ink); outline:none; font-family:inherit;
+}
+#nickname:focus{border-color:var(--coral); box-shadow:0 0 0 3px rgba(232,80,58,.15);}
+#nickname::placeholder{color:#C39A6B; font-weight:600;}
+.cat-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+.cat-btn{
+  position:relative; border:1.5px solid var(--line); background:var(--cream); border-radius:16px;
+  padding:11px 9px; text-align:left; cursor:pointer; display:flex; gap:8px; align-items:center;
+  transition:border-color .15s, background .15s, box-shadow .15s; color:var(--ink); min-height:64px;
+}
+.cat-btn .cat-emoji{
+  font-size:23px; width:40px; height:40px; border-radius:12px; background:#FBE8C8;
+  display:grid; place-items:center; flex-shrink:0;
+}
+.cat-btn .cat-txt{min-width:0;}
+.cat-btn b{display:block; font-size:14.5px; color:#5A2D12; font-weight:800; line-height:1.25;}
+.cat-btn small{font-size:10.5px; color:var(--muted); font-weight:600; display:block; margin-top:2px; line-height:1.3;}
+.cat-btn.selected{border-color:var(--coral); background:linear-gradient(180deg,#FFF4E8,#FFE3D3); box-shadow:0 3px 10px rgba(232,80,58,.22);}
+.cat-btn.selected::after{
+  content:'✓'; position:absolute; top:6px; right:7px; width:18px; height:18px; border-radius:50%;
+  background:var(--coral); color:#fff; font-size:11px; display:grid; place-items:center; font-weight:900;
+}
+.btn-primary{
+  display:block; width:100%; border:0; border-radius:18px; padding:16px 14px; font-size:18px;
+  font-family:var(--font-title); color:#fff; cursor:pointer; letter-spacing:.3px; margin-top:14px;
+  background:linear-gradient(180deg,#F0644A 0%,#D63B24 55%,#B62E20 100%);
+  box-shadow:0 5px 0 #8E1B1B, 0 10px 20px rgba(182,46,32,.30);
+  transition:transform .08s, box-shadow .08s;
+}
+.btn-primary:active{transform:translateY(3px); box-shadow:0 2px 0 #8E1B1B, 0 5px 12px rgba(182,46,32,.28);}
+.btn-ghost{
+  background:var(--paper); border:1.5px solid var(--line); color:#8E4A15; border-radius:16px;
+  padding:13px 12px; font-weight:800; font-family:inherit; font-size:14.5px; cursor:pointer; width:100%;
+}
+.btn-ghost:active{background:var(--cream2);}
+.note{font-size:11px; color:var(--muted); text-align:center; margin-top:10px; line-height:1.55;}
+.note.center{text-align:center;}
+
+/* ===== draw ===== */
+.draw-top{display:flex; align-items:center; justify-content:space-between; margin:2px 0 8px; gap:8px;}
+.home-mini{
+  border:1.5px solid var(--line); background:var(--paper); color:#8E4A15; font-weight:800; font-size:12.5px;
+  padding:7px 11px; border-radius:999px; cursor:pointer;
+}
+.draw-cat{
+  font-size:12.5px; font-weight:800; color:#B62E20; background:#FDECEC; border:1px solid #F3B7AE;
+  padding:6px 12px; border-radius:999px; white-space:nowrap;
+}
+.draw-head{text-align:center;}
+.draw-title{
+  font-family:var(--font-title); font-size:26px; color:#B62E20; margin:9px 0 4px; line-height:1.25;
+  text-shadow:0 2px 0 #FFE7A6;
+}
+.pouch-wrap{display:flex; flex-direction:column; align-items:center; margin:6px 0 2px;}
+.pouch-btn{
+  width:164px; height:164px; border:0; background:transparent; cursor:pointer; padding:0; position:relative;
+  filter:drop-shadow(0 8px 12px rgba(140,30,20,.28)); display:block;
+  transition:transform .12s;
+}
+.pouch-btn:active{transform:scale(.96);}
+.pouch-btn .js-pouch{display:block; width:100%; height:100%;}
+.pouch-svg{display:block; width:100%; height:100%;}
+.pouch-btn.shaking{animation:pouchShake .6s ease;}
+@keyframes pouchShake{
+  0%{transform:rotate(0);} 15%{transform:rotate(-14deg) translateY(-7px);}
+  32%{transform:rotate(12deg) translateY(-5px);} 48%{transform:rotate(-11deg) translateY(-3px);}
+  64%{transform:rotate(8deg);} 80%{transform:rotate(-5deg);} 100%{transform:rotate(0);}
+}
+.pouch-hint{font-size:12.5px; color:#8E4A15; font-weight:700; text-align:center; margin:0 0 9px; line-height:1.5; max-width:340px;}
+.shake-btn{width:auto; padding:9px 16px; border-radius:999px; font-size:13px; margin:0 auto; display:block;}
+.cards-row{display:flex; justify-content:center; gap:10px; margin:16px 0 6px; padding:0 2px;}
+.luck-card{
+  flex:1 1 0; max-width:128px; aspect-ratio:3 / 4.3; background:transparent; border:0; padding:0;
+  cursor:pointer; perspective:900px; position:relative; opacity:.55; filter:saturate(.75);
+  transition:opacity .25s, filter .25s;
+}
+.luck-card.armed{opacity:1; filter:none;}
+.luck-card .inner{
+  position:relative; width:100%; height:100%; transform-style:preserve-3d;
+  transition:transform .65s cubic-bezier(.3,1.35,.5,1);
+}
+.luck-card.flipped .inner{transform:rotateY(180deg);}
+.luck-card.armed:not(.flipped) .inner{animation:cardBob 1.9s ease-in-out infinite;}
+@keyframes cardBob{0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);}}
+.face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.face.back{
+  background:linear-gradient(160deg,#F0644A 0%,#C62828 55%,#8E1B1B 100%);
+  border:3px solid #F3C64A; color:var(--gold-l);
+  box-shadow:inset 0 0 0 4px rgba(255,224,138,.28), 0 6px 14px rgba(140,30,20,.28);
+}
+.luck-card.armed:not(.flipped) .face.back{animation:cardGlow 1.8s ease-in-out infinite;}
+@keyframes cardGlow{0%,100%{box-shadow:inset 0 0 0 4px rgba(255,224,138,.28), 0 6px 14px rgba(140,30,20,.28);} 50%{box-shadow:inset 0 0 0 4px rgba(255,224,138,.55), 0 0 18px rgba(243,198,74,.75), 0 6px 14px rgba(140,30,20,.28);}}
+.back-fu{font-family:'Noto Sans KR','Noto Sans JP','Noto Sans TC',serif; font-size:36px; font-weight:900; line-height:1;}
+.back-year{font-size:11px; font-weight:900; letter-spacing:1px; margin-top:4px;}
+.card-num{
+  position:absolute; bottom:7px; left:50%; transform:translateX(-50%); width:20px; height:20px; border-radius:50%;
+  background:rgba(255,224,138,.25); font-size:10px; font-weight:800; display:grid; place-items:center; color:var(--gold-l);
+}
+.face.front{
+  transform:rotateY(180deg); background:var(--paper); border:3px solid var(--line); font-size:38px;
+  box-shadow:0 6px 14px rgba(140,30,20,.20);
+}
+
+/* ===== result ===== */
+.res-card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:24px; padding:16px 14px 14px;
+  box-shadow:0 8px 22px rgba(120,60,20,.13); text-align:center;
+}
+.res-title{
+  font-family:var(--font-title); font-size:25px; color:#B62E20; margin:8px 0 4px; line-height:1.25;
+  text-shadow:0 2px 0 #FFE7A6;
+}
+.score-row{display:flex; align-items:center; justify-content:center; gap:14px; margin:2px 0 6px;}
+.score-ring{position:relative; width:108px; height:108px; flex-shrink:0;}
+.score-ring svg{display:block; width:100%; height:100%;}
+.ring-bg{fill:none; stroke:#F3DDB8; stroke-width:11;}
+.ring-fg{
+  fill:none; stroke:url(#ringGrad); stroke-width:11; stroke-linecap:round;
+  transform:rotate(-90deg); transform-origin:60px 60px;
+  transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1);
+}
+.ring-score{position:absolute; inset:0; display:flex; align-items:baseline; justify-content:center; padding-top:33px;}
+.ring-score b{font-family:var(--font-title); font-size:34px; color:#B62E20; line-height:1;}
+.ring-score small{font-size:12px; font-weight:800; color:#9A6B3F; margin-left:2px;}
+.score-side{text-align:left;}
+.score-label{display:block; font-size:12px; font-weight:800; color:#9A6B3F; letter-spacing:.4px;}
+.stars{font-size:20px; letter-spacing:1px; margin-top:3px; line-height:1.1;}
+.stars span{color:#E7D3B0;}
+.stars span.on{color:#E8B923;}
+.score-badge{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:800; color:#B62E20; background:#FDECEC; border:1px solid #F3B7AE; border-radius:999px; padding:3px 9px;}
+.fortune-title{font-family:var(--font-title); font-size:23px; color:#5A2D12; margin:8px 0 4px; line-height:1.3;}
+.prophecy-box{
+  background:var(--cream); border:1.5px dashed var(--line); border-radius:16px; padding:11px 13px 12px;
+  margin:8px 0 10px; text-align:left;
+}
+.prophecy-l{display:block; font-size:11.5px; font-weight:800; color:#9A6B3F; margin-bottom:4px; letter-spacing:.2px;}
+.prophecy-box p{margin:0; font-size:14.5px; line-height:1.65; color:#4A2C1A; font-weight:600;}
+.chips{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:10px 0 12px;}
+.chip{background:var(--cream); border:1.5px solid var(--line); border-radius:14px; padding:9px 5px 10px;}
+.chip small{display:block; font-size:10.5px; color:var(--muted); font-weight:700; line-height:1.3;}
+.chip b{
+  display:flex; align-items:center; justify-content:center; gap:4px; font-size:13px; color:#5A2D12;
+  font-weight:800; margin-top:4px; line-height:1.3; min-height:34px; word-break:keep-all;
+}
+.swatch{width:14px; height:14px; border-radius:50%; border:1.5px solid rgba(90,45,18,.3); display:inline-block; flex-shrink:0;}
+.talisman-thumb{
+  margin:8px auto 4px; max-width:300px; border-radius:18px; overflow:hidden; background:var(--cream);
+  box-shadow:0 8px 22px rgba(120,30,20,.25); min-height:84px; display:flex; align-items:center; justify-content:center;
+  color:var(--muted); font-weight:700; font-size:13px; padding:0; border:1.5px solid var(--line);
+}
+.talisman-thumb.has-img{padding:0; background:#FFF;}
+.talisman-thumb img{display:block; width:100%; height:auto;}
+.res-actions{display:flex; flex-direction:column; gap:9px; margin-top:12px;}
+.res-actions .btn-primary{margin-top:0;}
+.res-row{display:flex; gap:9px;}
+.res-row .btn-ghost{flex:1;}
+
+/* ===== toast ===== */
+#toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px); z-index:90;
+  background:rgba(62,36,21,.94); color:#FFF6E6; font-weight:700; font-size:13.5px; padding:11px 18px;
+  border-radius:999px; opacity:0; pointer-events:none; transition:opacity .22s, transform .22s;
+  max-width:88vw; text-align:center; box-shadow:0 6px 18px rgba(0,0,0,.3);
+}
+#toast.show{opacity:1; transform:translate(-50%, 0);}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="logo">🧧 2027 운세</div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh">繁體中文</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ START ============ -->
+    <section id="screen-start" class="screen active">
+      <div class="hero">
+        <div class="floaties" aria-hidden="true"><span class="f1">✨</span><span class="f2">🧧</span><span class="f3">🐑</span><span class="f4">✨</span><span class="f5">🏮</span></div>
+        <div class="hero-sheep js-sheep" aria-hidden="true"></div>
+        <div class="kicker" data-i18n="kicker">🧧 2027 정미년 丁未年 · 붉은 양의 해</div>
+        <h1 class="title"><span data-i18n="title1">2027 새해 대박 운세</span><br><span class="t2" data-i18n="title2">나만의 부적 뽑기</span></h1>
+        <p class="subtitle" data-i18n="subtitle">이름과 소원을 고르고, 2027년 행운 부적을 뽑아보세요!</p>
+      </div>
+      <div class="panel">
+        <label class="field-label" for="nickname" data-i18n="nameLabel">✨ 행운이 이름 (선택)</label>
+        <input id="nickname" type="text" maxlength="12" autocomplete="off" placeholder="행운이">
+        <div class="field-label cat-label" data-i18n="catLabel">🎯 2027 소원 카테고리</div>
+        <div class="cat-grid" id="cat-grid"></div>
+        <button id="btn-start" type="button" class="btn-primary" data-i18n="startBtn">🧧 부적 뽑으러 가기</button>
+      </div>
+      <p class="note" data-i18n="startNote">재미로 보는 신년 운세예요 · 부적 이미지로 저장·공유할 수 있어요</p>
+    </section>
+
+    <!-- ============ DRAW ============ -->
+    <section id="screen-draw" class="screen">
+      <div class="draw-top">
+        <button id="btn-draw-home" type="button" class="home-mini" data-i18n="homeBtn">🏠 처음으로</button>
+        <span class="draw-cat" id="draw-cat-chip">💰 재물운</span>
+      </div>
+      <div class="draw-head">
+        <div class="kicker" data-i18n="drawKicker">🎋 복주머니를 흔들어 운을 깨워요</div>
+        <h2 class="draw-title" id="draw-title">행운이님의 재물운 부적</h2>
+      </div>
+      <div class="pouch-wrap">
+        <button type="button" id="pouch-btn" class="pouch-btn" aria-label="lucky pouch"><span class="js-pouch"></span></button>
+        <p class="pouch-hint" id="draw-hint">복주머니를 톡 누르거나 폰을 흔들면 부적 카드 3장이 반짝여요!</p>
+        <button type="button" id="btn-shake" class="btn-ghost shake-btn" data-i18n="shakeBtn">👜 복주머니 흔들기</button>
+      </div>
+      <div class="cards-row" id="cards-row"></div>
+      <p class="note" data-i18n="drawNote">부적 카드는 3장 중 1장을 고르면 돼요!</p>
+    </section>
+
+    <!-- ============ RESULT ============ -->
+    <section id="screen-result" class="screen">
+      <div class="res-card">
+        <div class="kicker" data-i18n="kicker">🧧 2027 정미년 丁未年 · 붉은 양의 해</div>
+        <h2 class="res-title" id="res-title">행운이님의 2027 재물운</h2>
+        <div class="score-row">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F6CE58"/><stop offset="100%" stop-color="#E8503A"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="50"/>
+            </svg>
+            <div class="ring-score"><b id="res-score">0</b><small id="res-score-unit">점</small></div>
+          </div>
+          <div class="score-side">
+            <span class="score-label" id="res-score-label" data-i18n="scoreLabel">운세 지수</span>
+            <div class="stars" id="res-stars" aria-hidden="true"></div>
+            <span class="score-badge">🐑 2027</span>
+          </div>
+        </div>
+        <div class="fortune-title" id="res-fortune-title"></div>
+        <div class="prophecy-box">
+          <small class="prophecy-l" data-i18n="prophecyL">📜 2027 한 줄 예언</small>
+          <p id="res-prophecy"></p>
+        </div>
+        <div class="chips">
+          <div class="chip"><small data-i18n="luckyColorL">행운의 색</small><b><i class="swatch" id="res-color-dot"></i><span id="res-color"></span></b></div>
+          <div class="chip"><small data-i18n="luckyNumberL">행운의 숫자</small><b id="res-num"></b></div>
+          <div class="chip"><small data-i18n="luckyItemL">행운의 아이템</small><b id="res-item"></b></div>
+        </div>
+        <div class="talisman-thumb" id="card-thumb">부적을 그리는 중…</div>
+        <div class="res-actions">
+          <button id="btn-save" type="button" class="btn-primary" data-i18n="saveBtn">📥 부적 이미지 저장</button>
+          <div class="res-row">
+            <button id="btn-again" type="button" class="btn-ghost" data-i18n="againBtn">🔄 다시 뽑기</button>
+            <button id="btn-home" type="button" class="btn-ghost" data-i18n="homeBtn">🏠 처음으로</button>
+          </div>
+        </div>
+        <p class="note" data-i18n="startNote">재미로 보는 신년 운세예요 · 부적 이미지로 저장·공유할 수 있어요</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= GA ================= */
+function ga(name, params){
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
+}
+
+/* ================= categories / colors / items ================= */
+var CAT_LIST = ['wealth','love','career','health'];
+var CAT_EMOJI = { wealth:'💰', love:'💘', career:'🎯', health:'🌿' };
+
+var COLORS = {
+  red:{hex:'#E5484D', ko:'빨간색', en:'Red', ja:'赤', zh:'紅色'},
+  gold:{hex:'#E5B01E', ko:'황금색', en:'Gold', ja:'金色', zh:'金色'},
+  coral:{hex:'#FF7F6E', ko:'산호색', en:'Coral', ja:'珊瑚色', zh:'珊瑚色'},
+  pink:{hex:'#FF9EBB', ko:'벚꽃 핑크', en:'Cherry Pink', ja:'桜ピンク', zh:'櫻花粉'},
+  mint:{hex:'#7ED9B4', ko:'민트', en:'Mint', ja:'ミント', zh:'薄荷綠'},
+  sky:{hex:'#7AC0F8', ko:'하늘색', en:'Sky Blue', ja:'空色', zh:'天空藍'},
+  lavender:{hex:'#B69CF5', ko:'라벤더', en:'Lavender', ja:'ラベンダー', zh:'薰衣草紫'},
+  white:{hex:'#FBF6EC', ko:'순백색', en:'Pure White', ja:'純白', zh:'純白'},
+  orange:{hex:'#FFA33C', ko:'주황색', en:'Orange', ja:'オレンジ', zh:'橘色'},
+  green:{hex:'#4FAF6B', ko:'초록색', en:'Green', ja:'緑', zh:'綠色'}
+};
+var ITEMS = {
+  moneyPlant:{emoji:'🌱', ko:'금전수 화분', en:'a money tree plant', ja:'金のなる木の鉢植え', zh:'發財樹盆栽'},
+  piggy:{emoji:'🐷', ko:'귀여운 저금통', en:'a cute piggy bank', ja:'かわいい貯金箱', zh:'可愛小豬撲滿'},
+  coin:{emoji:'🪙', ko:'엽전 한 닢', en:'an old brass coin', ja:'古銭一枚', zh:'一枚古銅錢'},
+  redThread:{emoji:'🧵', ko:'빨간 실팔찌', en:'a red string bracelet', ja:'赤い糸のブレスレット', zh:'紅繩手鍊'},
+  chocolate:{emoji:'🍫', ko:'고급 초콜릿 한 조각', en:'a fine chocolate', ja:'高級チョコレート', zh:'高級巧克力'},
+  letter:{emoji:'💌', ko:'손편지 한 통', en:'a handwritten letter', ja:'手書きのラブレター', zh:'手寫信一封'},
+  pen:{emoji:'🖊️', ko:'금색 만년필', en:'a gold fountain pen', ja:'金色の万年筆', zh:'金色鋼筆'},
+  notebook:{emoji:'📒', ko:'새해 다이어리', en:'a new year diary', ja:'新年の手帳', zh:'新年手帳'},
+  sneakers:{emoji:'👟', ko:'새 운동화', en:'new sneakers', ja:'新しいスニーカー', zh:'新運動鞋'},
+  tangerine:{emoji:'🍊', ko:'잘 익은 귤 한 상자', en:'a box of ripe tangerines', ja:'熟れたみかん一箱', zh:'一箱熟透的橘子'},
+  sheepPlush:{emoji:'🐑', ko:'말랑 양 인형', en:'a squishy sheep plush', ja:'ふわふわ羊のぬいぐるみ', zh:'軟綿綿小羊玩偶'},
+  tea:{emoji:'🍵', ko:'따뜻한 한 잔의 차', en:'a warm cup of tea', ja:'温かいお茶一杯', zh:'一杯熱茶'}
+};
+
+/* ================= fortunes (3 per category = 3 cards) ================= */
+var FORTUNES = {
+  wealth: [
+    { id:'w1', score:98, color:'gold', num:8, item:'moneyPlant', emoji:'💰',
+      ko:{title:'금빛 양떼 몰이 대박운', line:'2027년 지갑이 양처럼 불어나요! 숨은 돈도 귀가 밝아 찾아내는 대박 횡재년, 들어오는 돈은 다 잡아요 💰🐑'},
+      en:{title:'Golden Flock Jackpot', line:'In 2027 your wallet grows as fluffy as a sheep! Unexpected windfalls and hidden money will trot right up to you 💰🐑'},
+      ja:{title:'黄金の羊の大当たり運', line:'2027年はお財布が羊みたいにふわふわに！思わぬ臨時収入や隠れたお金がトコトコ歩いてきます 💰🐑'},
+      zh:{title:'黃金羊群大爆財運', line:'2027年錢包會像小羊一樣圓滾滾！意外橫財和藏在角落的錢都會自己蹦蹦跳來找你 💰🐑'} },
+    { id:'w2', score:87, color:'mint', num:3, item:'piggy', emoji:'🪙',
+      ko:{title:'쫀득 저금통 성장운', line:'티끌 모아 산 양까지! 작은 저축이 쏠쏠한 이자로 돌아와요. 충동구매만 참으면 연말 잔고가 두둑해져요 🪙'},
+      en:{title:'Chewy Piggy-Bank Growth', line:'Save a crumb, raise a sheep! Small savings snowball into sweet interest. Dodge impulse buys and your December balance will look plump 🪙'},
+      ja:{title:'もちもち貯金箱成長運', line:'ちりも積もれば…羊になる！小さな貯金が甘い利息になって返ってきます。衝動買いだけ我慢すれば年末の残高はもちもち 🪙'},
+      zh:{title:'Q彈小豬撲滿成長運', line:'積少成多，堆出一整座羊山！小額存款會滾成甜甜的利息。忍住衝動購物，年底餘額就胖嘟嘟 🪙'} },
+    { id:'w3', score:79, color:'orange', num:7, item:'coin', emoji:'🧧',
+      ko:{title:'털복숭이 텅장 탈출운', line:'상반기엔 텅장이어도 하반기에 반전! 뜻밖의 용돈·보너스가 굴러들어와요. 로또보다 알바비·환급금 조심조심 챙기기 🧧'},
+      en:{title:'Fluffy Broke-to-Rich Comeback', line:'Broke in spring, glorious in fall! A bonus, refund or surprise gig will waddle in. Pick up every penny — that’s your lottery 🧧'},
+      ja:{title:'ふわもこ逆転運', line:'前半はお財布ペラペラでも後半に大逆転！ボーナスや還付金、思わぬバイト代が転がり込みます。宝くじより小銭拾い重視 🧧'},
+      zh:{title:'軟綿綿鹹魚翻身運', line:'上半年錢包扁扁，下半年大翻身！獎金、退稅或意外外快滾滾而來。撿發票比買樂透更靈 🧧'} }
+  ],
+  love: [
+    { id:'l1', score:97, color:'red', num:2, item:'redThread', emoji:'💘',
+      ko:{title:'붉은 실 양양 인연운', line:'2027년 붉은 실이 양처럼 폭신하게 감겨요! 스쳐 지나간 인연이 다시 다가오거나, 썸이 확 깊어지는 달콤한 한 해 💘'},
+      en:{title:'Red Thread of Destiny', line:'In 2027 a red thread wraps around you as soft as wool! A passing spark returns, or a “something” turns into something real 💘'},
+      ja:{title:'赤い糸の恋運', line:'2027年は赤い糸が羊毛みたいにふんわり絡みつく年！すれ違った縁が再び近づいたり、微妙な関係が甘い関係に進展 💘'},
+      zh:{title:'紅線綿綿桃花運', line:'2027年紅線像羊毛一樣軟綿綿纏上你！擦肩而過的緣分再度靠近，曖昧也會甜度升級 💘'} },
+    { id:'l2', score:88, color:'pink', num:6, item:'chocolate', emoji:'💕',
+      ko:{title:'설레는 양꼬치 썸운', line:'먼저 연락하는 쪽이 오늘의 주인공! 용기 내서 한 마디 던지면 상대가 활짝 웃어줘요. 술자리보다 산책 데이트가 길조 🐑💕'},
+      en:{title:'Butterfly-Stomach Crush Luck', line:'The one who texts first wins the day! One brave message makes them beam. Walks beat bars for luck this year 🐑💕'},
+      ja:{title:'ときめき片思い成就運', line:'先に連絡したほうが今日の主役！勇気を出して一言送れば相手がにっこり。飲み会より散歩デートが吉 🐑💕'},
+      zh:{title:'小鹿亂撞曖昧運', line:'先傳訊息的人就是今天的贏家！鼓起勇氣說一句，對方就會笑開懷。散步約會比跑趴更吉利 🐑💕'} },
+    { id:'l3', score:80, color:'lavender', num:9, item:'letter', emoji:'✨',
+      ko:{title:'혼자만의 충전 연애운', line:'조급해하지 마세요. 나를 가꾸면 반짝이는 인연이 알아서 찾아와요. 3월과 10월에 붉은 기운이 연애운을 깨워요 ✨'},
+      en:{title:'Glow-Up Solo Season', line:'No rush — polish yourself and shiny new connections find you. March and October fire up your love luck ✨'},
+      ja:{title:'自分磨き充電恋愛運', line:'焦らなくて大丈夫。自分を磨けば輝くご縁が向こうからやってきます。3月と10月に赤い運気が目を覚まします ✨'},
+      zh:{title:'單身充電發光運', line:'別著急，把自己養得亮晶晶，好緣分自己會找上門。3月和10月紅運蠢蠢欲動 ✨'} }
+  ],
+  career: [
+    { id:'c1', score:95, color:'sky', num:1, item:'pen', emoji:'🎯',
+      ko:{title:'양양 승승장구 합격운', line:'준비한 만큼 정직하게 결과가 나와요! 시험·면접·승진에서 합격 깃발이 펄럭이는 한 해, 자신감이 곧 정답이에요 🎯'},
+      en:{title:'Steady Climb to Passing Flags', line:'Honest effort pays off straight down the line! Exams, interviews and promotions wave the pass flag. Confidence is the right answer 🎯'},
+      ja:{title:'羊のように一歩ずつ合格運', line:'準備した分だけ正直に結果が出ます！試験・面接・昇進で合格旗がはためく年。自信がそのまま正解になります 🎯'},
+      zh:{title:'小羊穩步高升考運', line:'準備多少就誠實回報多少！考試、面試、升遷都會飄起合格旗，有自信就是標準答案 🎯'} },
+    { id:'c2', score:86, color:'mint', num:4, item:'notebook', emoji:'📚',
+      ko:{title:'영리한 양 루틴 성장운', line:'화려한 스펙보다 꾸준한 루틴이 이겨요! 매일 30분만 투자하면 연말에 주변 사람들이 깜짝 놀라요 📚'},
+      en:{title:'Smart Sheep Routine', line:'Routines beat flashy resumes. Just 30 minutes a day and people will gasp at your glow-up by December 📚'},
+      ja:{title:'賢い羊のルーティン成長運', line:'華やかな経歴より続くルーティンが勝ちます！毎日30分だけで年末には周りがびっくりする成長っぷり 📚'},
+      zh:{title:'機靈小羊自律成長運', line:'穩定自律勝過華麗履歷！每天只要30分鐘，年底身邊的人都會被你嚇一跳 📚'} },
+    { id:'c3', score:78, color:'coral', num:5, item:'sneakers', emoji:'🚀',
+      ko:{title:'뒤집기 한 판 반전운', line:'상반기 삐걱대도 하반기에 역전 홈런! 상사의 눈에 딱 들면 승진·연봉 협상에 좋은 기회가 와요 🚀'},
+      en:{title:'Second-Half Comeback Homerun', line:'A wobbly spring turns into a comeback homer in fall! Catch your boss’s eye for a raise-or-promotion chance 🚀'},
+      ja:{title:'後半大逆転ホームラン運', line:'前半少々つまずいても後半に逆転ホームラン！上司の目に留まれば昇進・昇給のチャンスが到来 🚀'},
+      zh:{title:'下半場逆轉全壘打運', line:'上半年跌跌撞撞，下半年逆轉轟出全壘打！被主管看見就有升遷、加薪的好機會 🚀'} }
+  ],
+  health: [
+    { id:'h1', score:94, color:'green', num:10, item:'tangerine', emoji:'🌿',
+      ko:{title:'탄탄 양다리 체력운', line:'2027년 체력이 양처럼 산을 척척 오를 만큼 탄탄해요! 아침 스트레칭 10분이면 감기 도망가는 무병장수 한 해 🌿'},
+      en:{title:'Strong Sheep-Leg Stamina', line:'Your stamina can climb mountains like a sheep! Ten minutes of morning stretching keeps colds far away all year 🌿'},
+      ja:{title:'羊の脚並みタフな体力運', line:'2027年は羊みたいに山をすいすい登れる体力に！朝のストレッチ10分で風邪が逃げていく無病息災の一年 🌿'},
+      zh:{title:'小羊飛毛腿體力運', line:'2027年體力像小羊一樣爬山不喘！早上伸展10分鐘，感冒自動繞道，無病無災過一年 🌿'} },
+    { id:'h2', score:85, color:'lavender', num:12, item:'sheepPlush', emoji:'🛌',
+      ko:{title:'말랑멘탈 힐링운', line:'마음에 여유가 생기면 몸도 가벼워져요! 밤 12시 전에 잠들기만 하면 피부와 기분이 함께 반짝반짝 🛌✨'},
+      en:{title:'Squishy-Heart Healing', line:'A relaxed mind makes a light body! Just be asleep before midnight and your skin and mood both sparkle 🛌✨'},
+      ja:{title:'もちもちメンタル癒し運', line:'心に余裕ができると体も軽くなります！深夜0時前に寝るだけでお肌も気分もキラキラ 🛌✨'},
+      zh:{title:'軟Q心靈療癒運', line:'心寬了，身體就跟著輕盈！只要12點前睡覺，膚質和心情一起閃閃發光 🛌✨'} },
+    { id:'h3', score:77, color:'white', num:21, item:'tea', emoji:'🍵',
+      ko:{title:'따뜻한 물 마시기 회복운', line:'찬 음료 잠시 멈추고 따뜻한 물 한 잔! 사소한 습관이 2027년을 아프지 않은 한 해로 만들어줘요 🍵'},
+      en:{title:'Warm-Water Recovery', line:'Pause the iced drinks and sip warm water! Tiny habits make 2027 a pain-free, sniffle-free year 🍵'},
+      ja:{title:'白湯ケア回復運', line:'冷たい飲み物をちょっと休んで温かいお茶を一杯！小さな習慣が2027年を痛くない一年にしてくれます 🍵'},
+      zh:{title:'溫水一杯回春運', line:'先放下冰飲，來杯溫熱的茶！小習慣會讓2027年成為不痛不癢的健康年 🍵'} }
+  ]
+};
+
+/* ================= i18n ================= */
+var I18N = {
+  ko: {
+    htmlLang:'ko', docTitle:'🧧 2027 새해 대박 운세 · 나만의 부적 뽑기',
+    kicker:'🧧 2027 정미년 丁未年 · 붉은 양의 해',
+    title1:'2027 새해 대박 운세', title2:'나만의 부적 뽑기',
+    subtitle:'이름과 소원을 고르고, 2027년 행운 부적을 뽑아보세요!',
+    nameLabel:'✨ 행운이 이름 (선택)', defaultName:'행운이',
+    catLabel:'🎯 2027 소원 카테고리',
+    cats:{
+      wealth:{name:'재물운', sub:'금전운·횡재'},
+      love:{name:'연애운', sub:'인연·썸·연인'},
+      career:{name:'직장·합격운', sub:'취업·승진·시험'},
+      health:{name:'건강운', sub:'체력·멘탈·무병장수'}
+    },
+    startBtn:'🧧 부적 뽑으러 가기',
+    startNote:'재미로 보는 신년 운세예요 · 부적 이미지로 저장·공유할 수 있어요',
+    drawKicker:'🎋 복주머니를 흔들어 운을 깨워요',
+    drawTitle:'{name}님의 {cat} 부적',
+    drawHint:'복주머니를 톡 누르거나 폰을 흔들면 부적 카드 3장이 반짝여요!',
+    drawHintReady:'이제 마음이 가는 부적 카드를 한 장 골라주세요!',
+    drawNote:'부적 카드는 3장 중 1장을 고르면 돼요!',
+    cardLockToast:'복주머니를 먼저 흔들어 주세요! 👜',
+    shakeBtn:'👜 복주머니 흔들기',
+    homeBtn:'🏠 처음으로',
+    resTitle:'{name}님의 2027 {cat}',
+    scoreLabel:'운세 지수', scoreUnit:'점',
+    prophecyL:'📜 2027 한 줄 예언',
+    luckyColorL:'행운의 색', luckyNumberL:'행운의 숫자', luckyItemL:'행운의 아이템',
+    saveBtn:'📥 부적 이미지 저장', againBtn:'🔄 다시 뽑기',
+    cardMaking:'부적을 그리는 중…', previewFail:'부적 미리보기를 만들지 못했어요',
+    savedToast:'부적 이미지가 저장됐어요! 🧧', saveFail:'부적 저장에 실패했어요 😢',
+    cardHeader:'2027 정미년 · 붉은 양의 해',
+    cardTalisman:'행운 부적',
+    cardScoreL:'운세 지수', cardColorL:'행운의 색', cardNumberL:'행운의 숫자', cardItemL:'행운의 아이템',
+    cardFooter:'2027 새해 대박 운세 · 나만의 부적',
+    filePrefix:'2027_부적_'
+  },
+  en: {
+    htmlLang:'en', docTitle:'🧧 2027 New Year Mega Luck · My Lucky Talisman',
+    kicker:'🧧 2027 Year of the Red Sheep · Jeongmi (丁未)',
+    title1:'2027 New Year Mega Luck', title2:'My Lucky Talisman',
+    subtitle:'Pick a name and a wish, then draw your 2027 lucky talisman!',
+    nameLabel:'✨ Lucky Name (optional)', defaultName:'Lucky',
+    catLabel:'🎯 2027 Wish Category',
+    cats:{
+      wealth:{name:'Wealth', sub:'Money · windfalls'},
+      love:{name:'Love', sub:'Crush · couple'},
+      career:{name:'Work & Exams', sub:'Job · exam · promotion'},
+      health:{name:'Health', sub:'Stamina · mind'}
+    },
+    startBtn:'🧧 Draw My Talisman',
+    startNote:'Just-for-fun New Year fortune · save & share your talisman card',
+    drawKicker:'🎋 Shake the lucky pouch to wake your luck',
+    drawTitle:'{name}’s {cat} Talisman',
+    drawHint:'Tap the pouch or shake your phone to light up 3 talisman cards!',
+    drawHintReady:'Now pick the one talisman card that calls to you!',
+    drawNote:'Pick 1 of the 3 talisman cards!',
+    cardLockToast:'Shake the lucky pouch first! 👜',
+    shakeBtn:'👜 Shake the Lucky Pouch',
+    homeBtn:'🏠 Home',
+    resTitle:'{name}’s 2027 {cat}',
+    scoreLabel:'Fortune Score', scoreUnit:'pts',
+    prophecyL:'📜 Your 2027 One-line Prophecy',
+    luckyColorL:'Lucky Color', luckyNumberL:'Lucky Number', luckyItemL:'Lucky Item',
+    saveBtn:'📥 Save Talisman Image', againBtn:'🔄 Draw Again',
+    cardMaking:'Drawing your talisman…', previewFail:'Could not preview the talisman',
+    savedToast:'Talisman image saved! 🧧', saveFail:'Could not save the talisman 😢',
+    cardHeader:'2027 · Year of the Red Sheep',
+    cardTalisman:'Lucky Talisman',
+    cardScoreL:'Fortune Score', cardColorL:'Lucky Color', cardNumberL:'Lucky Number', cardItemL:'Lucky Item',
+    cardFooter:'2027 New Year Mega Luck · My Lucky Talisman',
+    filePrefix:'2027_talisman_'
+  },
+  ja: {
+    htmlLang:'ja', docTitle:'🧧 2027 新年大開運・あなただけの開運お守り',
+    kicker:'🧧 2027 丁未年・赤い羊の年',
+    title1:'2027 新年大開運', title2:'あなただけの開運お守り',
+    subtitle:'名前と願い事を選んで、2027年の幸運お守りを引いてみよう！',
+    nameLabel:'✨ ラッキーネーム（任意）', defaultName:'ラッキー',
+    catLabel:'🎯 2027年の願い事',
+    cats:{
+      wealth:{name:'金運', sub:'お金・臨時収入'},
+      love:{name:'恋愛運', sub:'ご縁・片思い'},
+      career:{name:'仕事・合格運', sub:'就活・昇進・試験'},
+      health:{name:'健康運', sub:'体力・メンタル'}
+    },
+    startBtn:'🧧 お守りを引いてみる',
+    startNote:'遊び感覚の新年占い · お守り画像を保存・共有できます',
+    drawKicker:'🎋 お守り袋を振って運を起こそう',
+    drawTitle:'{name}さんの{cat}お守り',
+    drawHint:'お守り袋をタップするか、スマホを振るとお守りカード3枚がキラリ！',
+    drawHintReady:'直感でお守りカードを1枚選んでね！',
+    drawNote:'お守りカードは3枚から1枚選ぼう！',
+    cardLockToast:'まずはお守り袋を振ってね！👜',
+    shakeBtn:'👜 お守り袋を振る',
+    homeBtn:'🏠 最初へ',
+    resTitle:'{name}さんの2027年{cat}',
+    scoreLabel:'運勢指数', scoreUnit:'点',
+    prophecyL:'📜 2027年のひとこと神託',
+    luckyColorL:'ラッキーカラー', luckyNumberL:'ラッキーナンバー', luckyItemL:'ラッキーアイテム',
+    saveBtn:'📥 お守り画像を保存', againBtn:'🔄 もう一度引く',
+    cardMaking:'お守りを描いています…', previewFail:'お守りのプレビューを作れませんでした',
+    savedToast:'お守り画像を保存しました！🧧', saveFail:'お守りの保存に失敗しました 😢',
+    cardHeader:'2027 丁未年・赤い羊の年',
+    cardTalisman:'開運お守り',
+    cardScoreL:'運勢指数', cardColorL:'ラッキーカラー', cardNumberL:'ラッキーナンバー', cardItemL:'ラッキーアイテム',
+    cardFooter:'2027 新年大開運・あなただけの開運お守り',
+    filePrefix:'2027_お守り_'
+  },
+  zh: {
+    htmlLang:'zh-Hant', docTitle:'🧧 2027 新年大開運・我的專屬護身符',
+    kicker:'🧧 2027 丁未年・赤羊之年',
+    title1:'2027 新年大開運', title2:'我的專屬護身符',
+    subtitle:'輸入名字、選好願望，抽出你的 2027 幸運護身符！',
+    nameLabel:'✨ 幸運名字（選填）', defaultName:'小福',
+    catLabel:'🎯 2027 願望類別',
+    cats:{
+      wealth:{name:'財運', sub:'金錢・橫財'},
+      love:{name:'戀愛運', sub:'緣分・曖昧'},
+      career:{name:'事業・考運', sub:'求職・升遷・考試'},
+      health:{name:'健康運', sub:'體力・心情'}
+    },
+    startBtn:'🧧 抽一張護身符',
+    startNote:'趣味性質的新年運勢 · 可儲存、分享護身符圖片',
+    drawKicker:'🎋 搖搖福袋，喚醒好運',
+    drawTitle:'{name}的 {cat}護身符',
+    drawHint:'點一下福袋或搖晃手機，3 張護身符卡片就會發光！',
+    drawHintReady:'跟著直覺，選一張屬於你的護身符吧！',
+    drawNote:'護身符卡片 3 張選 1 張！',
+    cardLockToast:'先搖一搖福袋吧！👜',
+    shakeBtn:'👜 搖一搖福袋',
+    homeBtn:'🏠 回到首頁',
+    resTitle:'{name}的 2027 {cat}',
+    scoreLabel:'運勢指數', scoreUnit:'分',
+    prophecyL:'📜 2027 一句神預言',
+    luckyColorL:'幸運色', luckyNumberL:'幸運數字', luckyItemL:'幸運小物',
+    saveBtn:'📥 儲存護身符圖片', againBtn:'🔄 再抽一次',
+    cardMaking:'正在繪製護身符…', previewFail:'無法產生護身符預覽',
+    savedToast:'護身符圖片已儲存！🧧', saveFail:'護身符儲存失敗 😢',
+    cardHeader:'2027 丁未年・赤羊之年',
+    cardTalisman:'開運護身符',
+    cardScoreL:'運勢指數', cardColorL:'幸運色', cardNumberL:'幸運數字', cardItemL:'幸運小物',
+    cardFooter:'2027 新年大開運・我的專屬護身符',
+    filePrefix:'2027_護身符_'
+  }
+};
+
+function detectLang(){
+  var saved = null;
+  try { saved = localStorage.getItem('nyl_lang'); } catch(e){}
+  if (saved && I18N[saved]) return saved;
+  var nav = String(navigator.language || 'ko').toLowerCase();
+  if (nav.indexOf('ko') === 0) return 'ko';
+  if (nav.indexOf('ja') === 0) return 'ja';
+  if (nav.indexOf('zh') === 0) return 'zh';
+  if (nav.indexOf('en') === 0) return 'en';
+  return 'ko';
+}
+var curLang = 'ko';
+var L = I18N.ko;
+
+function tpl(str, vars){
+  var out = String(str);
+  for (var k in vars){
+    if (Object.prototype.hasOwnProperty.call(vars, k)) out = out.replace(new RegExp('\\{' + k + '\\}', 'g'), vars[k]);
+  }
+  return out;
+}
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ================= state / DOM ================= */
+var state = { screen:'start', nick:'', cat:'wealth', deck:[0,1,2], picked:-1, shaken:false, fortune:null };
+
+function $(sel){ return document.querySelector(sel); }
+var screens = {
+  start: $('#screen-start'),
+  draw: $('#screen-draw'),
+  result: $('#screen-result')
+};
+var nicknameInput = $('#nickname');
+var catGrid = $('#cat-grid');
+var btnStart = $('#btn-start');
+var btnDrawHome = $('#btn-draw-home');
+var drawCatChip = $('#draw-cat-chip');
+var drawTitleEl = $('#draw-title');
+var drawHintEl = $('#draw-hint');
+var pouchBtn = $('#pouch-btn');
+var btnShake = $('#btn-shake');
+var cardsRow = $('#cards-row');
+var resTitleEl = $('#res-title');
+var resScoreEl = $('#res-score');
+var resScoreUnitEl = $('#res-score-unit');
+var resScoreLabelEl = $('#res-score-label');
+var resStarsEl = $('#res-stars');
+var resFortuneTitleEl = $('#res-fortune-title');
+var resProphecyEl = $('#res-prophecy');
+var resColorDotEl = $('#res-color-dot');
+var resColorEl = $('#res-color');
+var resNumEl = $('#res-num');
+var resItemEl = $('#res-item');
+var ringFg = $('#ring-fg');
+var cardThumb = $('#card-thumb');
+var btnSave = $('#btn-save');
+var btnAgain = $('#btn-again');
+var btnHome = $('#btn-home');
+var toastEl = $('#toast');
+var langBtns = document.querySelectorAll('.lang-btn');
+var ringAnim = null;
+
+function resolveName(){
+  var n = String(state.nick || '').trim();
+  return n || L.defaultName;
+}
+
+/* ================= svg art ================= */
+function sheepSVG(){
+  var s = '<svg viewBox="0 0 520 320" class="sheep-svg" aria-hidden="true"><g transform="translate(250,158)">';
+  // legs
+  s += '<rect x="-92" y="58" width="34" height="82" rx="16" fill="#6B4226"/>';
+  s += '<rect x="-38" y="64" width="34" height="82" rx="16" fill="#6B4226"/>';
+  s += '<rect x="36" y="64" width="34" height="82" rx="16" fill="#6B4226"/>';
+  s += '<rect x="88" y="58" width="34" height="82" rx="16" fill="#6B4226"/>';
+  // tail
+  s += '<circle cx="-136" cy="26" r="42" fill="#FFFBF2" stroke="#EAD2A8" stroke-width="5"/>';
+  // fluffy body
+  var blobs = [[-95,-20,72],[-40,-58,80],[35,-58,80],[100,-22,72],[60,45,74],[-45,48,76],[-5,0,96]];
+  for (var i=0;i<blobs.length;i++){
+    s += '<circle cx="'+blobs[i][0]+'" cy="'+blobs[i][1]+'" r="'+blobs[i][2]+'" fill="#FFFBF2" stroke="#EAD2A8" stroke-width="5"/>';
+  }
+  // ears
+  s += '<ellipse cx="104" cy="-42" rx="34" ry="18" transform="rotate(-28 104 -42)" fill="#6B4226" stroke="#4E2E17" stroke-width="4"/>';
+  s += '<ellipse cx="212" cy="-30" rx="34" ry="18" transform="rotate(26 212 -30)" fill="#6B4226" stroke="#4E2E17" stroke-width="4"/>';
+  // horns
+  s += '<path d="M 104.3 -70.6 A 22 22 0 1 1 143.8 -61.1" fill="none" stroke="#E8B923" stroke-width="14" stroke-linecap="round"/>';
+  s += '<path d="M 168.2 -65.1 A 22 22 0 1 1 206.9 -71.2" fill="none" stroke="#E8B923" stroke-width="14" stroke-linecap="round"/>';
+  // head
+  s += '<ellipse cx="158" cy="-12" rx="70" ry="62" fill="#6B4226" stroke="#4E2E17" stroke-width="5"/>';
+  // wool tuft
+  s += '<circle cx="132" cy="-66" r="26" fill="#FFFBF2" stroke="#EAD2A8" stroke-width="5"/>';
+  s += '<circle cx="160" cy="-73" r="30" fill="#FFFBF2" stroke="#EAD2A8" stroke-width="5"/>';
+  s += '<circle cx="190" cy="-65" r="26" fill="#FFFBF2" stroke="#EAD2A8" stroke-width="5"/>';
+  // cheeks
+  s += '<ellipse cx="116" cy="12" rx="13" ry="8" fill="#FF9A8A" opacity=".6"/>';
+  s += '<ellipse cx="200" cy="10" rx="13" ry="8" fill="#FF9A8A" opacity=".6"/>';
+  // eyes
+  s += '<circle cx="136" cy="-14" r="9" fill="#2A1508"/><circle cx="180" cy="-16" r="9" fill="#2A1508"/>';
+  s += '<circle cx="139" cy="-17" r="3.2" fill="#fff"/><circle cx="183" cy="-19" r="3.2" fill="#fff"/>';
+  // smile
+  s += '<path d="M 171.4 12.8 A 15 15 0 0 1 144.6 12.8" fill="none" stroke="#2A1508" stroke-width="5" stroke-linecap="round"/>';
+  // bow
+  s += '<g transform="translate(94,38) rotate(-10)">';
+  s += '<ellipse cx="-20" cy="0" rx="18" ry="12" fill="#E8503A" stroke="#9E2318" stroke-width="4"/>';
+  s += '<ellipse cx="20" cy="0" rx="18" ry="12" fill="#E8503A" stroke="#9E2318" stroke-width="4"/>';
+  s += '<circle cx="0" cy="0" r="9" fill="#F3C64A" stroke="#B8860B" stroke-width="4"/>';
+  s += '</g></g></svg>';
+  return s;
+}
+
+function pouchSVG(){
+  var s = '<svg viewBox="0 0 220 220" class="pouch-svg" aria-hidden="true">';
+  s += '<defs>';
+  s += '<linearGradient id="pouchGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0644A"/><stop offset="0.55" stop-color="#D63B24"/><stop offset="1" stop-color="#A82216"/></linearGradient>';
+  s += '<linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#E8B923"/></linearGradient>';
+  s += '</defs>';
+  s += '<ellipse cx="110" cy="206" rx="62" ry="10" fill="rgba(120,30,20,.18)"/>';
+  // top frill
+  s += '<path d="M 58 76 C 40 66, 42 34, 64 32 C 76 20, 98 28, 102 42 C 118 28, 146 34, 148 52 C 168 48, 176 70, 156 84 Z" fill="#F0644A" stroke="#8E1B1B" stroke-width="5" stroke-linejoin="round"/>';
+  // body
+  s += '<path d="M 34 106 C 14 146, 28 196, 110 200 C 192 196, 206 146, 186 106 C 166 88, 54 88, 34 106 Z" fill="url(#pouchGrad)" stroke="#8E1B1B" stroke-width="6"/>';
+  // gold band
+  s += '<rect x="60" y="84" width="100" height="19" rx="9.5" fill="url(#goldGrad)" stroke="#B8860B" stroke-width="4"/>';
+  // ribbon tail
+  s += '<path d="M 158 98 C 186 102, 200 120, 196 138 C 190 130, 176 120, 162 116 Z" fill="#F3C64A" stroke="#B8860B" stroke-width="4" stroke-linejoin="round"/>';
+  // highlight
+  s += '<path d="M 52 128 C 60 116, 76 112, 88 116" stroke="rgba(255,255,255,.45)" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  // 福
+  s += '<text x="110" y="164" text-anchor="middle" font-size="58" font-weight="900" fill="#FFE08A" font-family="Noto Sans KR, Noto Sans JP, Noto Sans TC, serif">福</text>';
+  // sparkles
+  s += '<circle cx="176" cy="44" r="7" fill="#FFE08A"/><circle cx="196" cy="70" r="4" fill="#FFE08A"/><circle cx="30" cy="56" r="5" fill="#FFE08A"/>';
+  s += '<path d="M 186 18 l 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#FFE08A"/>';
+  s += '</svg>';
+  return s;
+}
+
+function initSVGs(){
+  var hs = document.querySelector('.js-sheep'); if (hs) hs.innerHTML = sheepSVG();
+  var hp = document.querySelector('.js-pouch'); if (hp) hp.innerHTML = pouchSVG();
+}
+
+/* ================= audio ================= */
+var actx = null;
+function tone(freq, dur, when, type, vol){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!actx) actx = new AC();
+    if (actx.state === 'suspended') actx.resume().catch(function(){});
+    var t0 = actx.currentTime + (when || 0);
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.08, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  } catch(e){}
+}
+function sfxShake(){ tone(520,0.08,0,'triangle',0.07); tone(700,0.09,0.07,'triangle',0.07); tone(920,0.12,0.15,'triangle',0.06); }
+function sfxFlip(){ tone(660,0.1,0,'triangle',0.08); tone(880,0.12,0.08,'triangle',0.08); tone(1320,0.3,0.18,'sine',0.07); }
+function sfxTick(){ tone(760,0.05,0,'triangle',0.05); }
+
+/* ================= toast ================= */
+var toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+}
+
+/* ================= screen switching ================= */
+function showScreen(name){
+  state.screen = name;
+  for (var k in screens){ if (Object.prototype.hasOwnProperty.call(screens, k)) screens[k].classList.toggle('active', k === name); }
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+
+/* ================= category UI ================= */
+function renderCategories(){
+  if (!catGrid) return;
+  var html = '';
+  for (var i=0;i<CAT_LIST.length;i++){
+    var c = CAT_LIST[i];
+    html += '<button type="button" class="cat-btn' + (state.cat === c ? ' selected' : '') + '" data-cat="' + c + '">'
+      + '<span class="cat-emoji">' + CAT_EMOJI[c] + '</span>'
+      + '<span class="cat-txt"><b>' + escHtml(L.cats[c].name) + '</b><small>' + escHtml(L.cats[c].sub) + '</small></span>'
+      + '</button>';
+  }
+  catGrid.innerHTML = html;
+}
+catGrid.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.cat-btn') : null;
+  if (!b) return;
+  state.cat = b.getAttribute('data-cat');
+  var all = catGrid.querySelectorAll('.cat-btn');
+  for (var i=0;i<all.length;i++) all[i].classList.toggle('selected', all[i].getAttribute('data-cat') === state.cat);
+  sfxTick();
+});
+
+/* ================= draw flow ================= */
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+function renderDraw(){
+  drawCatChip.textContent = CAT_EMOJI[state.cat] + ' ' + L.cats[state.cat].name;
+  drawTitleEl.textContent = tpl(L.drawTitle, {name: resolveName(), cat: L.cats[state.cat].name});
+  drawHintEl.textContent = state.shaken ? L.drawHintReady : L.drawHint;
+  btnShake.textContent = L.shakeBtn;
+  pouchBtn.classList.remove('shaking');
+  var html = '';
+  for (var pos=0; pos<state.deck.length; pos++){
+    var f = FORTUNES[state.cat][state.deck[pos]];
+    html += '<button type="button" class="luck-card" data-pos="' + pos + '" aria-label="talisman card ' + (pos+1) + '">'
+      + '<div class="inner">'
+      + '<div class="face back"><span class="back-fu">福</span><span class="back-year">2027</span><span class="card-num">' + (pos+1) + '</span></div>'
+      + '<div class="face front"><span class="front-emoji">' + f.emoji + '</span></div>'
+      + '</div></button>';
+  }
+  cardsRow.innerHTML = html;
+  if (state.shaken){
+    var cards = cardsRow.querySelectorAll('.luck-card');
+    for (var i=0;i<cards.length;i++) cards[i].classList.add('armed');
+  }
+}
+
+function updateDrawTexts(){
+  drawCatChip.textContent = CAT_EMOJI[state.cat] + ' ' + L.cats[state.cat].name;
+  drawTitleEl.textContent = tpl(L.drawTitle, {name: resolveName(), cat: L.cats[state.cat].name});
+  drawHintEl.textContent = state.shaken ? L.drawHintReady : L.drawHint;
+  btnShake.textContent = L.shakeBtn;
+  if (!state.shaken) drawHintEl.textContent = L.drawHint;
+}
+
+function enterDraw(newShuffle){
+  state.shaken = false;
+  state.picked = -1;
+  state.fortune = null;
+  if (newShuffle) state.deck = shuffle([0,1,2]);
+  showScreen('draw');
+  renderDraw();
+}
+
+function armCards(){
+  var cards = cardsRow.querySelectorAll('.luck-card');
+  for (var i=0;i<cards.length;i++){
+    (function(c, idx){ setTimeout(function(){ c.classList.add('armed'); }, idx * 120); })(cards[i], i);
+  }
+}
+
+function handleShake(src){
+  if (state.screen !== 'draw') return;
+  pouchBtn.classList.remove('shaking');
+  void pouchBtn.offsetWidth;
+  pouchBtn.classList.add('shaking');
+  sfxShake();
+  if (state.picked >= 0) return;
+  if (!state.shaken){
+    state.shaken = true;
+    setTimeout(function(){
+      if (state.screen !== 'draw') return;
+      armCards();
+      drawHintEl.textContent = L.drawHintReady;
+      ga('luck_shake', {source: src || 'tap', category: state.cat, lang: curLang});
+    }, 360);
+  } else {
+    // already shaken: reshuffle the 3 cards and keep them armed
+    state.deck = shuffle([0,1,2]);
+    renderDraw();
+    armCards();
+  }
+}
+
+function onCardClick(pos){
+  if (state.screen !== 'draw' || state.picked >= 0) return;
+  if (!state.shaken){ toast(L.cardLockToast); return; }
+  state.picked = pos;
+  var card = cardsRow.querySelector('.luck-card[data-pos="' + pos + '"]');
+  if (card) card.classList.add('flipped');
+  sfxFlip();
+  setTimeout(function(){
+    if (state.screen !== 'draw') return;
+    state.fortune = FORTUNES[state.cat][state.deck[pos]];
+    ga('luck_draw', {category: state.cat, fortune: state.fortune.id, score: state.fortune.score, lang: curLang});
+    showScreen('result');
+    renderResult();
+  }, 760);
+}
+
+function startFlow(){
+  state.nick = String(nicknameInput.value || '').trim().slice(0, 12);
+  requestMotionPermission();
+  ga('luck_start', {category: state.cat, lang: curLang});
+  enterDraw(true);
+}
+
+function goHome(){
+  state.picked = -1;
+  state.shaken = false;
+  state.fortune = null;
+  ga('luck_home', {lang: curLang});
+  showScreen('start');
+}
+
+/* ================= motion shake ================= */
+var lastShakeTs = 0;
+function requestMotionPermission(){
+  try {
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function'){
+      DeviceMotionEvent.requestPermission().then(function(){ /* user choice */ }).catch(function(){});
+    }
+  } catch(e){}
+}
+function onMotion(e){
+  if (state.screen !== 'draw' || state.picked >= 0) return;
+  var a = e.accelerationIncludingGravity || e.acceleration;
+  if (!a) return;
+  var mag = Math.sqrt((a.x||0)*(a.x||0) + (a.y||0)*(a.y||0) + (a.z||0)*(a.z||0));
+  var now = Date.now();
+  if (mag > 26 && now - lastShakeTs > 1400){
+    lastShakeTs = now;
+    handleShake('motion');
+  }
+}
+if (window.addEventListener) window.addEventListener('devicemotion', onMotion, false);
+
+/* ================= result ================= */
+function fillResultUI(){
+  var F = state.fortune; if (!F) return;
+  var fl = F[curLang] || F.ko;
+  var catName = L.cats[state.cat].name;
+  resTitleEl.textContent = tpl(L.resTitle, {name: resolveName(), cat: catName});
+  resFortuneTitleEl.textContent = F.emoji + ' ' + fl.title;
+  resProphecyEl.textContent = fl.line;
+  resScoreUnitEl.textContent = L.scoreUnit;
+  resScoreLabelEl.textContent = L.scoreLabel;
+  var col = COLORS[F.color];
+  resColorDotEl.style.background = col.hex;
+  resColorEl.textContent = col[curLang];
+  resNumEl.textContent = String(F.num);
+  var it = ITEMS[F.item];
+  resItemEl.textContent = it.emoji + ' ' + it[curLang];
+  var filled = Math.max(1, Math.min(5, Math.round(F.score / 20)));
+  var st = '';
+  for (var i=0;i<5;i++) st += '<span class="' + (i < filled ? 'on' : '') + '">★</span>';
+  resStarsEl.innerHTML = st;
+  animateScore(F.score);
+}
+
+function animateScore(score){
+  var C = 2 * Math.PI * 50;
+  ringFg.style.strokeDasharray = C + 'px';
+  ringFg.style.strokeDashoffset = C + 'px';
+  resScoreEl.textContent = '0';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      ringFg.style.strokeDashoffset = (C * (1 - score / 100)) + 'px';
+    });
+  });
+  if (ringAnim) cancelAnimationFrame(ringAnim);
+  var t0 = null;
+  function step(ts){
+    if (!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / 800);
+    var e = 1 - Math.pow(1 - p, 3);
+    resScoreEl.textContent = String(Math.round(score * e));
+    if (p < 1) ringAnim = requestAnimationFrame(step);
+    else resScoreEl.textContent = String(score);
+  }
+  ringAnim = requestAnimationFrame(step);
+}
+
+function renderResult(){
+  fillResultUI();
+  cardThumb.classList.remove('has-img');
+  cardThumb.textContent = L.cardMaking;
+  ensureFonts().then(function(){
+    if (state.screen !== 'result' || !state.fortune) return;
+    refreshCardPreview();
+  });
+}
+
+/* ================= canvas talisman card ================= */
+function rrect(c, x, y, w, h, r){
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+var EMOJI_FALLBACK = ',"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"';
+function cardTitleFont(px){
+  if (curLang === 'ja') return '800 ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+  if (curLang === 'zh') return '800 ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+  return '400 ' + px + 'px Jua,"Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+}
+function cardBodyFont(weight, px){
+  if (curLang === 'ja') return weight + ' ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+  if (curLang === 'zh') return weight + ' ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+  return weight + ' ' + px + 'px "Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+}
+function sealFont(px){
+  return '900 ' + px + 'px "Noto Sans KR","Noto Sans JP","Noto Sans TC","Malgun Gothic",serif';
+}
+
+function fitTitleFont(c, text, maxW, basePx){
+  var px = basePx; c.font = cardTitleFont(px);
+  while (c.measureText(text).width > maxW && px > 18){ px -= 2; c.font = cardTitleFont(px); }
+  return px;
+}
+function fitBodyFont(c, text, maxW, weight, basePx){
+  var px = basePx; c.font = cardBodyFont(weight, px);
+  while (c.measureText(text).width > maxW && px > 16){ px -= 2; c.font = cardBodyFont(weight, px); }
+  return px;
+}
+
+function wrapLines(c, text, maxW, charBreak){
+  var s = String(text);
+  var lines = [], cur = '';
+  if (charBreak){
+    for (var i=0;i<s.length;i++){
+      var ch = s[i];
+      if (c.measureText(cur + ch).width > maxW && cur){ lines.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  var words = s.split(' ');
+  for (var j=0;j<words.length;j++){
+    var w = words[j];
+    var test = cur ? cur + ' ' + w : w;
+    if (c.measureText(test).width <= maxW || !cur){
+      if (c.measureText(test).width > maxW && !cur){
+        var piece = '';
+        for (var k=0;k<w.length;k++){
+          if (c.measureText(piece + w[k]).width > maxW && piece){ lines.push(piece); piece = w[k]; }
+          else piece += w[k];
+        }
+        cur = piece;
+      } else cur = test;
+    } else { lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function fillEllipse(c, x, y, rx, ry, rot, fill, stroke, lw){
+  c.beginPath(); c.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2);
+  if (fill){ c.fillStyle = fill; c.fill(); }
+  if (stroke){ c.strokeStyle = stroke; c.lineWidth = lw || 5; c.stroke(); }
+}
+
+function drawSheep(c, cx, cy, s){
+  c.save();
+  c.translate(cx, cy);
+  c.scale(s, s);
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  // legs
+  c.fillStyle = '#6B4226';
+  rrect(c, -92, 58, 34, 82, 16); c.fill();
+  rrect(c, -38, 64, 34, 82, 16); c.fill();
+  rrect(c, 36, 64, 34, 82, 16); c.fill();
+  rrect(c, 88, 58, 34, 82, 16); c.fill();
+  // tail
+  fillEllipse(c, -136, 26, 42, 42, 0, '#FFFBF2', '#EAD2A8', 5);
+  // fluffy body
+  var blobs = [[-95,-20,72],[-40,-58,80],[35,-58,80],[100,-22,72],[60,45,74],[-45,48,76],[-5,0,96]];
+  for (var i=0;i<blobs.length;i++){
+    c.beginPath(); c.arc(blobs[i][0], blobs[i][1], blobs[i][2], 0, Math.PI * 2);
+    c.fillStyle = '#FFFBF2'; c.fill();
+    c.strokeStyle = '#EAD2A8'; c.lineWidth = 5; c.stroke();
+  }
+  // ears
+  fillEllipse(c, 104, -42, 34, 18, -0.49, '#6B4226', '#4E2E17', 4);
+  fillEllipse(c, 212, -30, 34, 18, 0.45, '#6B4226', '#4E2E17', 4);
+  // horns
+  c.strokeStyle = '#E8B923'; c.lineWidth = 14; c.lineCap = 'round';
+  c.beginPath(); c.arc(126, -74, 22, Math.PI * 0.95, Math.PI * 2.2); c.stroke();
+  c.beginPath(); c.arc(186, -78, 22, Math.PI * 0.8, Math.PI * 2.05); c.stroke();
+  // head
+  fillEllipse(c, 158, -12, 70, 62, 0, '#6B4226', '#4E2E17', 5);
+  // wool tuft
+  var tufts = [[132,-66,26],[160,-73,30],[190,-65,26]];
+  for (var t=0;t<tufts.length;t++){
+    c.beginPath(); c.arc(tufts[t][0], tufts[t][1], tufts[t][2], 0, Math.PI * 2);
+    c.fillStyle = '#FFFBF2'; c.fill();
+    c.strokeStyle = '#EAD2A8'; c.lineWidth = 5; c.stroke();
+  }
+  // cheeks
+  c.fillStyle = 'rgba(255,138,122,.6)';
+  c.beginPath(); c.ellipse(116, 12, 13, 8, 0, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(200, 10, 13, 8, 0, 0, Math.PI * 2); c.fill();
+  // eyes
+  c.fillStyle = '#2A1508';
+  c.beginPath(); c.arc(136, -14, 9, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(180, -16, 9, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#FFFFFF';
+  c.beginPath(); c.arc(139, -17, 3.2, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.arc(183, -19, 3.2, 0, Math.PI * 2); c.fill();
+  // smile
+  c.strokeStyle = '#2A1508'; c.lineWidth = 5;
+  c.beginPath(); c.arc(158, 6, 15, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+  // bow ribbon
+  c.save();
+  c.translate(94, 38); c.rotate(-0.18);
+  fillEllipse(c, -20, 0, 18, 12, 0, '#E8503A', '#9E2318', 4);
+  fillEllipse(c, 20, 0, 18, 12, 0, '#E8503A', '#9E2318', 4);
+  fillEllipse(c, 0, 0, 9, 9, 0, '#F3C64A', '#B8860B', 4);
+  c.restore();
+  c.restore();
+}
+
+function drawCorner(c, cx, cy, dx, dy){
+  c.save();
+  c.translate(cx, cy); c.scale(dx, dy);
+  c.strokeStyle = '#FFE08A'; c.lineWidth = 5; c.lineCap = 'round';
+  c.beginPath(); c.arc(30, 30, 30, Math.PI, Math.PI * 1.5); c.stroke();
+  c.beginPath(); c.arc(30, 30, 16, Math.PI, Math.PI * 1.5); c.stroke();
+  c.fillStyle = '#FFE08A';
+  c.beginPath(); c.arc(30, 30, 6, 0, Math.PI * 2); c.fill();
+  c.restore();
+}
+
+function buildTalismanCanvas(){
+  var W = 1080, H = 1440;
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  var x = cv.getContext('2d');
+  var F = state.fortune; if (!F) return cv;
+  var fl = F[curLang] || F.ko;
+  var catName = L.cats[state.cat].name;
+  var name = resolveName();
+  var charBreak = (curLang === 'ja' || curLang === 'zh');
+
+  // background
+  var bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#FFF8EA'); bg.addColorStop(0.55, '#FBE8C6'); bg.addColorStop(1, '#F3D4A4');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  // dot pattern
+  x.fillStyle = 'rgba(232,80,58,.06)';
+  for (var gy=30; gy<H; gy+=48){
+    for (var gx=24; gx<W; gx+=48){
+      x.beginPath(); x.arc(gx + ((Math.floor(gy/48) % 2) ? 24 : 0), gy, 3.5, 0, Math.PI * 2); x.fill();
+    }
+  }
+  // frames
+  x.strokeStyle = '#D9A23A'; x.lineWidth = 8; rrect(x, 26, 26, W - 52, H - 52, 40); x.stroke();
+  x.strokeStyle = 'rgba(217,162,58,.42)'; x.lineWidth = 3; rrect(x, 46, 46, W - 92, H - 92, 30); x.stroke();
+
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+
+  // header
+  x.fillStyle = '#8E4A15'; x.font = cardBodyFont(800, 32);
+  x.fillText(L.cardHeader, W / 2, 96, 900);
+
+  // name title
+  var tt = tpl(L.resTitle, {name: name, cat: catName});
+  var tpx = fitTitleFont(x, tt, 920, 44);
+  x.fillStyle = '#B62E20'; x.font = cardTitleFont(tpx);
+  x.fillText(tt, W / 2, 148, 920);
+
+  // ===== red talisman panel =====
+  var px = 170, py = 170, pw = 740, ph = 644;
+  x.save();
+  x.shadowColor = 'rgba(110,20,10,.30)'; x.shadowBlur = 26; x.shadowOffsetY = 10;
+  var pg = x.createLinearGradient(0, py, 0, py + ph);
+  pg.addColorStop(0, '#E04832'); pg.addColorStop(0.5, '#C62828'); pg.addColorStop(1, '#8E1B1B');
+  x.fillStyle = pg; rrect(x, px, py, pw, ph, 34); x.fill();
+  x.restore();
+  x.strokeStyle = '#F3C64A'; x.lineWidth = 8; rrect(x, px + 16, py + 16, pw - 32, ph - 32, 24); x.stroke();
+  x.strokeStyle = 'rgba(255,224,138,.5)'; x.lineWidth = 3; rrect(x, px + 30, py + 30, pw - 60, ph - 60, 18); x.stroke();
+  drawCorner(x, px + 34, py + 34, 1, 1);
+  drawCorner(x, px + pw - 34, py + 34, -1, 1);
+  drawCorner(x, px + 34, py + ph - 34, 1, -1);
+  drawCorner(x, px + pw - 34, py + ph - 34, -1, -1);
+
+  x.fillStyle = '#FFE08A'; x.font = cardTitleFont(88);
+  x.fillText('2027', W / 2, py + 116, 560);
+
+  x.save();
+  x.shadowColor = 'rgba(60,0,0,.35)'; x.shadowOffsetY = 5; x.shadowBlur = 0;
+  x.fillStyle = '#FFD45A'; x.font = sealFont(158);
+  x.fillText('大吉', W / 2, py + 282, 520);
+  x.restore();
+
+  drawSheep(x, W / 2, py + 420, 0.98);
+
+  x.fillStyle = '#FFE08A'; x.font = cardBodyFont(800, 30);
+  x.fillText(L.cardTalisman, W / 2, py + ph - 44, 560);
+
+  // ===== score pill =====
+  var sw = 620, sh = 82, sx = (W - sw) / 2, sy = 836;
+  var sg = x.createLinearGradient(0, sy, 0, sy + sh);
+  sg.addColorStop(0, '#F0644A'); sg.addColorStop(1, '#B62E20');
+  x.fillStyle = sg; rrect(x, sx, sy, sw, sh, 41); x.fill();
+  x.strokeStyle = '#F3C64A'; x.lineWidth = 5; rrect(x, sx, sy, sw, sh, 41); x.stroke();
+  var scoreTxt = L.cardScoreL + '  ' + F.score + ' / 100';
+  var spx = fitBodyFont(x, scoreTxt, sw - 70, 800, 34);
+  x.fillStyle = '#FFE08A'; x.font = cardBodyFont(spx);
+  x.fillText(scoreTxt, W / 2, sy + 54, sw - 70);
+
+  // ===== fortune title =====
+  var ft = F.emoji + ' ' + fl.title;
+  var fpx = fitTitleFont(x, ft, 900, 48);
+  x.fillStyle = '#8E1B1B'; x.font = cardTitleFont(fpx);
+  x.fillText(ft, W / 2, 994, 900);
+
+  // ===== prophecy line =====
+  var fs = 35;
+  x.font = cardBodyFont(600, fs);
+  var lines = wrapLines(x, fl.line, 880, charBreak);
+  while (lines.length > 3 && fs > 22){
+    fs -= 2; x.font = cardBodyFont(600, fs);
+    lines = wrapLines(x, fl.line, 880, charBreak);
+  }
+  x.fillStyle = '#4A2C1A';
+  var lh = Math.round(fs * 1.28);
+  var startY = 1048;
+  for (var li=0; li<Math.min(lines.length, 3); li++){
+    x.fillText(lines[li], W / 2, startY + li * lh);
+  }
+
+  // divider
+  x.strokeStyle = 'rgba(185,106,32,.4)'; x.lineWidth = 3; x.setLineDash([10, 9]);
+  x.beginPath(); x.moveTo(150, 1170); x.lineTo(W - 150, 1170); x.stroke(); x.setLineDash([]);
+
+  // ===== lucky cells =====
+  var col = COLORS[F.color], it = ITEMS[F.item];
+  var cells = [
+    { label: L.cardColorL, text: col[curLang], color: col.hex },
+    { label: L.cardNumberL, text: String(F.num) },
+    { label: L.cardItemL, text: it.emoji + ' ' + it[curLang] }
+  ];
+  var cw = 300, gap = 24, cy = 1186, ch = 114;
+  var x0 = (W - (cw * 3 + gap * 2)) / 2;
+  for (var ci=0; ci<3; ci++){
+    var cx = x0 + ci * (cw + gap), ccx = cx + cw / 2;
+    x.fillStyle = '#FFFBF2'; rrect(x, cx, cy, cw, ch, 22); x.fill();
+    x.strokeStyle = '#EAC38F'; x.lineWidth = 4; rrect(x, cx, cy, cw, ch, 22); x.stroke();
+    x.fillStyle = '#9A6B3F'; x.font = cardBodyFont(700, 24);
+    x.fillText(cells[ci].label, ccx, cy + 38, cw - 30);
+
+    var vfs = 30; x.font = cardTitleFont(vfs);
+    while (x.measureText(cells[ci].text).width > cw - 36 && vfs > 18){ vfs -= 2; x.font = cardTitleFont(vfs); }
+    var tw = x.measureText(cells[ci].text).width;
+    x.fillStyle = '#5A2D12';
+    if (cells[ci].color){
+      var total = tw + 34, sxx = ccx - total / 2;
+      x.beginPath(); x.arc(sxx + 12, cy + 76, 12, 0, Math.PI * 2);
+      x.fillStyle = cells[ci].color; x.fill();
+      x.strokeStyle = 'rgba(90,45,18,.3)'; x.lineWidth = 3; x.stroke();
+      x.fillStyle = '#5A2D12';
+      x.textAlign = 'left';
+      x.fillText(cells[ci].text, sxx + 34, cy + 86, cw - 36);
+      x.textAlign = 'center';
+    } else {
+      x.fillText(cells[ci].text, ccx, cy + 86, cw - 36);
+    }
+  }
+
+  // footer
+  x.fillStyle = '#A57345'; x.font = cardBodyFont(700, 22);
+  x.fillText(L.cardFooter, W / 2, 1356, 940);
+
+  return cv;
+}
+
+function ensureFonts(){
+  try {
+    if (document.fonts && document.fonts.load){
+      return Promise.all([
+        document.fonts.load('400 40px Jua'),
+        document.fonts.load('700 30px "Noto Sans KR"'),
+        document.fonts.load('800 30px "Noto Sans JP"'),
+        document.fonts.load('800 30px "Noto Sans TC"'),
+        document.fonts.load('900 40px "Noto Sans KR"')
+      ]).then(function(){ return document.fonts.ready; }).catch(function(){});
+    }
+  } catch(e){}
+  return Promise.resolve();
+}
+
+function refreshCardPreview(){
+  if (!state.fortune) return;
+  try {
+    var cv = buildTalismanCanvas();
+    state.canvas = cv;
+    var url = cv.toDataURL('image/png');
+    state.cardUrl = url;
+    cardThumb.classList.add('has-img');
+    cardThumb.innerHTML = '<img id="card-preview" alt="talisman card" src="' + url + '">';
+  } catch(e){
+    cardThumb.textContent = L.previewFail;
+  }
+}
+
+function downloadTalisman(){
+  if (!state.fortune) return;
+  ga('luck_save', {category: state.cat, lang: curLang});
+  ensureFonts().then(function(){
+    try {
+      var cv = buildTalismanCanvas();
+      var safeName = resolveName().replace(/[\\/:*?"<>|\s]/g, '').replace(/[·・]/g, '_') || 'me';
+      var safeCat = L.cats[state.cat].name.replace(/[\\/:*?"<>|\s·・]/g, '_');
+      var fname = L.filePrefix + safeName + '_' + safeCat + '.png';
+      function trigger(href, revoke){
+        var a = document.createElement('a');
+        a.href = href; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        if (revoke) setTimeout(function(){ URL.revokeObjectURL(href); }, 6000);
+      }
+      if (cv.toBlob){
+        cv.toBlob(function(blob){
+          if (blob) trigger(URL.createObjectURL(blob), true);
+          else trigger(cv.toDataURL('image/png'), false);
+          toast(L.savedToast);
+        }, 'image/png');
+      } else {
+        trigger(cv.toDataURL('image/png'), false);
+        toast(L.savedToast);
+      }
+    } catch(e){
+      toast(L.saveFail);
+    }
+  });
+}
+
+/* ================= language ================= */
+function applyLanguage(lang, save){
+  if (!I18N[lang]) lang = 'ko';
+  curLang = lang; L = I18N[lang];
+  document.documentElement.lang = L.htmlLang;
+  document.title = L.docTitle;
+  var nodes = document.querySelectorAll('[data-i18n]');
+  for (var i=0;i<nodes.length;i++){
+    var key = nodes[i].getAttribute('data-i18n');
+    if (L[key] != null) nodes[i].textContent = L[key];
+  }
+  nicknameInput.placeholder = L.defaultName;
+  for (var b=0;b<langBtns.length;b++) langBtns[b].classList.toggle('active', langBtns[b].getAttribute('data-lang') === lang);
+  if (save){ try { localStorage.setItem('nyl_lang', lang); } catch(e){} }
+  renderCategories();
+  if (state.screen === 'draw' && state.picked < 0){
+    updateDrawTexts();
+    // re-label card fronts in the new language
+    renderDraw();
+    if (state.shaken) armCards();
+  } else if (state.screen === 'result' && state.fortune){
+    fillResultUI();
+    ensureFonts().then(function(){
+      if (state.screen === 'result' && state.fortune) refreshCardPreview();
+    });
+  }
+}
+
+/* ================= events ================= */
+btnStart.addEventListener('click', startFlow);
+pouchBtn.addEventListener('click', function(){ handleShake('pouch'); });
+btnShake.addEventListener('click', function(){ handleShake('button'); });
+cardsRow.addEventListener('click', function(e){
+  var card = e.target.closest ? e.target.closest('.luck-card') : null;
+  if (!card) return;
+  var pos = parseInt(card.getAttribute('data-pos'), 10);
+  onCardClick(pos);
+});
+btnDrawHome.addEventListener('click', goHome);
+btnHome.addEventListener('click', goHome);
+btnAgain.addEventListener('click', function(){
+  ga('luck_again', {category: state.cat, lang: curLang});
+  enterDraw(true);
+});
+btnSave.addEventListener('click', downloadTalisman);
+nicknameInput.addEventListener('keydown', function(e){
+  if (e.key === 'Enter'){ e.preventDefault(); nicknameInput.blur(); startFlow(); }
+});
+for (var lb=0; lb<langBtns.length; lb++){
+  (function(btn){
+    btn.addEventListener('click', function(){
+      applyLanguage(btn.getAttribute('data-lang'), true);
+      ga('luck_lang', {lang: curLang});
+    });
+  })(langBtns[lb]);
+}
+
+/* ================= init ================= */
+initSVGs();
+curLang = detectLang();
+applyLanguage(curLang, false);
+
+/* read-only debug hook for verification */
+window.__nylState = function(){
+  return {
+    screen: state.screen, cat: state.cat, lang: curLang,
+    shaken: state.shaken, picked: state.picked,
+    fortuneId: state.fortune ? state.fortune.id : null,
+    score: state.fortune ? state.fortune.score : null,
+    deck: state.deck.slice()
+  };
+};
+window.__nylCardDataUrl = function(){
+  try { return buildTalismanCanvas().toDataURL('image/png'); } catch(e){ return null; }
+};
+
+})();
+</script>
+</body>
+</html>
