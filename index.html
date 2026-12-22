@@ -277,6 +277,24 @@ main{position:relative; z-index:1;}
 .tip-l{display:block; font-size:11.5px; font-weight:800; color:#B8860B; margin-bottom:4px; letter-spacing:.2px;}
 .tip-box p{margin:0; font-size:13.5px; line-height:1.6; color:#5A3B12; font-weight:600;}
 
+/* ===== @ohoraaus threads ===== */
+.tb-box{
+  margin:14px auto 2px; max-width:420px; padding:12px 12px 13px; text-align:center;
+  background:var(--cream); border:1.5px dashed var(--line); border-radius:18px;
+}
+.tb-note{font-size:12px; font-weight:800; color:#8E4A15; margin:0 0 9px; line-height:1.45; word-break:keep-all;}
+.tb-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; max-width:100%;
+  min-height:44px; padding:0 16px; border-radius:999px; text-decoration:none;
+  background:linear-gradient(180deg,#5A2D12 0%,#3E2415 100%); color:var(--gold-l);
+  font-size:13.5px; font-weight:800; letter-spacing:.1px;
+  box-shadow:0 4px 0 rgba(62,36,21,.30); transition:transform .08s, box-shadow .08s;
+}
+.tb-btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(62,36,21,.30);}
+.tb-btn:focus-visible{outline:3px solid rgba(232,80,58,.5); outline-offset:3px;}
+.tb-btn svg{width:14px; height:14px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+.tb-btn .tb-ar{font-size:12px; font-weight:900; opacity:.9;}
+
 /* ===== toast ===== */
 #toast{
   position:fixed; left:50%; bottom:26px; transform:translate(-50%, 16px); z-index:90;
@@ -317,6 +335,14 @@ main{position:relative; z-index:1;}
         <button id="btn-start" type="button" class="btn-primary" data-i18n="startBtn">🧧 부적 뽑으러 가기</button>
       </div>
       <p class="note" data-i18n="startNote">재미로 보는 신년 운세예요 · 부적 이미지로 저장·공유할 수 있어요</p>
+      <aside class="tb-box" aria-label="Threads @ohoraaus">
+        <p class="tb-note" data-i18n="tbNote">이 운세 만든 사람 구경하러 가기</p>
+        <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="start">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+          <span data-i18n="tbBtn">@ohoraaus 스레드 구경하기</span>
+          <span class="tb-ar" aria-hidden="true">↗</span>
+        </a>
+      </aside>
     </section>
 
     <!-- ============ DRAW ============ -->
@@ -386,6 +412,14 @@ main{position:relative; z-index:1;}
           </div>
         </div>
         <p class="note" data-i18n="startNote">재미로 보는 신년 운세예요 · 부적 이미지로 저장·공유할 수 있어요</p>
+        <aside class="tb-box" aria-label="Threads @ohoraaus">
+          <p class="tb-note" data-i18n="tbNote">이 운세 만든 사람 구경하러 가기</p>
+          <a class="tb-btn" href="https://www.threads.com/@ohoraaus" target="_blank" rel="noopener noreferrer" data-place="result">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/></svg>
+            <span data-i18n="tbBtn">@ohoraaus 스레드 구경하기</span>
+            <span class="tb-ar" aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
     </section>
   </main>
@@ -2608,6 +2642,7 @@ var I18N = {
     drawHintN:'복주머니를 톡 누르거나 폰을 흔들면 남은 부적 카드 {n}장이 반짝여요!',
     drawNoteN:'남은 부적 카드 {n}장 중 1장을 골라주세요!',
     deckResetToast:'🎉 15장 부적을 모두 모았어요! 새 복주머니로 자동 리셋 🧧',
+    tbNote:'이 운세 만든 사람 구경하러 가기', tbBtn:'@ohoraaus 스레드 구경하기',
 filePrefix:'2027_부적_'
   },
   en: {
@@ -2649,6 +2684,7 @@ filePrefix:'2027_부적_'
     drawHintN:'Tap the pouch or shake your phone to light up the {n} talisman cards left!',
     drawNoteN:'Pick 1 of the {n} talisman cards left!',
     deckResetToast:'🎉 You collected all 15 talismans! The pouch auto-resets 🧧',
+    tbNote:'Take a look at the person behind this fortune', tbBtn:'Visit @ohoraaus on Threads',
 filePrefix:'2027_talisman_'
   },
   ja: {
@@ -2690,6 +2726,7 @@ filePrefix:'2027_talisman_'
     drawHintN:'お守り袋をタップするか、スマホを振ると残り{n}枚のお守りカードがキラリ！',
     drawNoteN:'残り{n}枚のお守りカードから1枚選んでね！',
     deckResetToast:'🎉 15枚のお守りを全部集めました！お守り袋が自動リセット 🧧',
+    tbNote:'この占いを作った人を見に行く', tbBtn:'@ohoraaus の Threads を見る',
 filePrefix:'2027_お守り_'
   },
   zh: {
@@ -2731,6 +2768,7 @@ filePrefix:'2027_お守り_'
     drawHintN:'點一下福袋或搖晃手機，剩下的 {n} 張護身符卡片就會發光！',
     drawNoteN:'從剩下的 {n} 張護身符卡片中選 1 張！',
     deckResetToast:'🎉 15 張護身符全部收集完成！福袋自動重置 🧧',
+    tbNote:'看看這個運勢的製作人', tbBtn:'逛逛 @ohoraaus 的 Threads',
 filePrefix:'2027_護身符_'
   }
 };
@@ -3600,6 +3638,14 @@ btnAgain.addEventListener('click', function(){
   enterDraw(true);
 });
 btnSave.addEventListener('click', downloadTalisman);
+var tbLinks = document.querySelectorAll('.tb-btn');
+for (var tb=0; tb<tbLinks.length; tb++){
+  (function(a){
+    a.addEventListener('click', function(){
+      ga('threads_click', {place: a.getAttribute('data-place') || '', lang: curLang});
+    });
+  })(tbLinks[tb]);
+}
 nicknameInput.addEventListener('keydown', function(e){
   if (e.key === 'Enter'){ e.preventDefault(); nicknameInput.blur(); startFlow(); }
 });
