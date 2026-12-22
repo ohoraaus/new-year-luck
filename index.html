@@ -3304,60 +3304,238 @@ function rrect(c, x, y, w, h, r){
 }
 
 var EMOJI_FALLBACK = ',"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji"';
-function cardTitleFont(px){
-  if (curLang === 'ja') return '800 ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
-  if (curLang === 'zh') return '800 ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+function cardTitleFont(px, lang){
+  lang = lang || curLang;
+  if (lang === 'ja') return '800 ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+  if (lang === 'zh') return '800 ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
   return '400 ' + px + 'px Jua,"Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
 }
-function cardBodyFont(weight, px){
-  if (curLang === 'ja') return weight + ' ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
-  if (curLang === 'zh') return weight + ' ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+function cardBodyFont(weight, px, lang){
+  lang = lang || curLang;
+  if (lang === 'ja') return weight + ' ' + px + 'px "Noto Sans JP","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
+  if (lang === 'zh') return weight + ' ' + px + 'px "Noto Sans TC","Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
   return weight + ' ' + px + 'px "Noto Sans KR","Malgun Gothic"' + EMOJI_FALLBACK + ',sans-serif';
 }
 function sealFont(px){
   return '900 ' + px + 'px "Noto Sans KR","Noto Sans JP","Noto Sans TC","Malgun Gothic",serif';
 }
 
-function fitTitleFont(c, text, maxW, basePx){
-  var px = basePx; c.font = cardTitleFont(px);
-  while (c.measureText(text).width > maxW && px > 18){ px -= 2; c.font = cardTitleFont(px); }
+/* ===== Safari/WebKit-safe canvas text measuring & drawing =====
+   On some iOS Safari versions, complex-shaped runs (emoji with VS16/ZWJ, etc.) are treated
+   as 0px wide by the canvas: measureText() returns 0 and fillText() with textAlign='center'
+   /'right' starts the run at x instead of centering it (WebKit bug 316235, fixed upstream
+   in June 2026 — older iOS builds still behave this way).
+   So the card never relies on canvas alignment or canvas emoji metrics:
+   - plain text runs are measured with canvas measureText (simple shaping path, reliable),
+   - strings containing emoji are measured with a hidden DOM span (normal layout path,
+     unaffected by the canvas bug) — Chromium/Safari layout width agrees with the drawn run,
+   - wrapping and shrink-to-fit use those widths (fillText maxWidth is never used),
+   - every line is drawn with textAlign='left' at an x computed from its measured width. */
+var CARD_W = 1080, CARD_H = 1440;
+var CARD_SAFE_W = 900;   // all card text stays inside 90..990 (90px safe padding each side)
+var CARD_BODY_W = 840;   // prophecy lines: 120..960
+var _drawLog = null;
+
+var HAS_EMOJI_RE = null;
+try { HAS_EMOJI_RE = new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D\\u20E3\\u{1F1E6}-\\u{1F1FF}]', 'u'); }
+catch(e){ try { HAS_EMOJI_RE = new RegExp('[\\u{1F000}-\\u{1FAFF}\\u2600-\\u27BF\\uFE0F\\u200D\\u20E3]', 'u'); } catch(e2){ HAS_EMOJI_RE = null; } }
+var EMOJI_FALLBACK_RE = /[\uD800-\uDFFF\uFE0F\u200D\u20E3]/;
+
+var _mCtx = null, _mSpan = null, _mCache = Object.create(null), _mCacheN = 0, _gSeg;
+
+function hasEmoji(str){
+  str = String(str);
+  if (!str) return false;
+  if (HAS_EMOJI_RE) return HAS_EMOJI_RE.test(str);
+  return EMOJI_FALLBACK_RE.test(str);
+}
+function fontPxOf(font){
+  var m = String(font).match(/(\d+(?:\.\d+)?)px/);
+  return m ? parseFloat(m[1]) : 24;
+}
+function resetMeasureCache(){
+  _mCache = Object.create(null); _mCacheN = 0;
+}
+function splitGraphemes(str){
+  str = String(str);
+  if (typeof Intl !== 'undefined' && Intl.Segmenter){
+    if (_gSeg === undefined){
+      try { _gSeg = new Intl.Segmenter(undefined, {granularity: 'grapheme'}); } catch(e){ _gSeg = null; }
+    }
+    if (_gSeg){
+      try {
+        var out = [];
+        for (var p of _gSeg.segment(str)) out.push(p.segment);
+        if (out.length) return out;
+      } catch(e){}
+    }
+  }
+  // fallback: keep surrogate pairs, VS16, ZWJ sequences, skin tones, keycaps and combining marks together
+  var cps = [];
+  for (var i = 0; i < str.length; i++){
+    var cp = str.codePointAt ? str.codePointAt(i) : str.charCodeAt(i);
+    if (cp > 0xFFFF) i++;
+    cps.push(cp);
+  }
+  function fromCps(a){
+    if (String.fromCodePoint){ try { return String.fromCodePoint.apply(String, a); } catch(e){} }
+    var o = ''; for (var q = 0; q < a.length; q++) o += String.fromCharCode(a[q]); return o;
+  }
+  var res = [], cur = [];
+  for (var j = 0; j < cps.length; j++){
+    var c2 = cps[j], prev = cur.length ? cur[cur.length - 1] : -1;
+    var join = cur.length > 0 && (
+      c2 === 0xFE0E || c2 === 0xFE0F || c2 === 0x20E3 || c2 === 0x200D || prev === 0x200D ||
+      (c2 >= 0x1F3FB && c2 <= 0x1F3FF) ||
+      (c2 >= 0x0300 && c2 <= 0x036F) ||
+      (c2 >= 0x20D0 && c2 <= 0x20FF) ||
+      (c2 >= 0xE0020 && c2 <= 0xE007F) ||
+      (c2 >= 0x1F1E6 && c2 <= 0x1F1FF && cur.length === 1 && cur[0] >= 0x1F1E6 && cur[0] <= 0x1F1FF)
+    );
+    if (join) cur.push(c2);
+    else { if (cur.length) res.push(fromCps(cur)); cur = [c2]; }
+  }
+  if (cur.length) res.push(fromCps(cur));
+  return res;
+}
+function measureSpanEl(){
+  if (_mSpan && _mSpan.parentNode) return _mSpan;
+  var el = document.createElement('span');
+  el.setAttribute('aria-hidden', 'true');
+  el.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;pointer-events:none;margin:0;padding:0;border:0;letter-spacing:0;word-spacing:0;line-height:1;text-transform:none;text-indent:0;direction:ltr;';
+  (document.body || document.documentElement).appendChild(el);
+  _mSpan = el;
+  return el;
+}
+function canvasMeasureWidth(text, font){
+  try {
+    if (!_mCtx){ var cv = document.createElement('canvas'); cv.width = 8; cv.height = 8; _mCtx = cv.getContext('2d'); }
+    _mCtx.font = font;
+    return _mCtx.measureText(text).width || 0;
+  } catch(e){ return 0; }
+}
+/* Conservative line width: the larger of DOM layout width and canvas measureText width.
+   On affected iOS Safari measureText is 0 for emoji runs, so the DOM width (normal layout
+   measurement) is used; if both fail an emoji=1.25em estimate is summed per grapheme. */
+function measureTextW(text, font){
+  text = String(text);
+  if (!text) return 0;
+  var key = font + '\u0001' + text;
+  var hit = _mCache[key];
+  if (hit !== undefined) return hit;
+  var w = canvasMeasureWidth(text, font);
+  if (hasEmoji(text)){
+    var wDom = 0;
+    try {
+      var el = measureSpanEl();
+      el.style.font = font;
+      if (!el.style.font){
+        // parser rejected the shorthand: set the parts explicitly
+        var fm = String(font).match(/^(\d+)\s+([\d.]+)px\s+(.+)$/);
+        if (fm){ el.style.fontWeight = fm[1]; el.style.fontSize = fm[2] + 'px'; el.style.fontFamily = fm[3]; }
+      }
+      el.textContent = text;
+      wDom = el.getBoundingClientRect().width || 0;
+    } catch(e){ wDom = 0; }
+    if (wDom > w) w = wDom;
+    if (!(w > 0)){
+      var px = fontPxOf(font), gs = splitGraphemes(text), est = 0, buf = '';
+      for (var i = 0; i < gs.length; i++){
+        if (hasEmoji(gs[i])){
+          if (buf){ est += canvasMeasureWidth(buf, font) || buf.length * px * 0.6; buf = ''; }
+          est += px * 1.25;
+        } else buf += gs[i];
+      }
+      if (buf) est += canvasMeasureWidth(buf, font) || buf.length * px * 0.6;
+      w = est;
+    }
+  }
+  if (!(w > 0)) w = text.length * fontPxOf(font) * 0.6;
+  if (_mCacheN > 4000) resetMeasureCache();
+  _mCache[key] = w; _mCacheN++;
+  return w;
+}
+
+function fitTitleFont(text, maxW, basePx, lang){
+  var px = basePx;
+  while (px > 18 && measureTextW(text, cardTitleFont(px, lang)) > maxW) px -= 2;
   return px;
 }
-function fitBodyFont(c, text, maxW, weight, basePx){
-  var px = basePx; c.font = cardBodyFont(weight, px);
-  while (c.measureText(text).width > maxW && px > 16){ px -= 2; c.font = cardBodyFont(weight, px); }
+function fitBodyFont(text, maxW, weight, basePx, lang){
+  var px = basePx;
+  while (px > 16 && measureTextW(text, cardBodyFont(weight, px, lang)) > maxW) px -= 2;
   return px;
 }
 
-function wrapLines(c, text, maxW, charBreak){
+var CLOSING_PUNCT = '、。，．！？：；」』）】》〉〕］｝・ー…,.!?:;)]}%»”’';
+function isClosingPunct(g){ return g.length === 1 && CLOSING_PUNCT.indexOf(g) >= 0; }
+
+function wrapLines(text, font, maxW, charBreak){
   var s = String(text);
-  var lines = [], cur = '';
+  var gs = splitGraphemes(s), lines = [];
   if (charBreak){
-    for (var i=0;i<s.length;i++){
-      var ch = s[i];
-      if (c.measureText(cur + ch).width > maxW && cur){ lines.push(cur); cur = ch; }
-      else cur += ch;
+    // CJK: break at any grapheme boundary, but never start a line with closing punctuation
+    var curArr = [];
+    for (var i = 0; i < gs.length; i++){
+      var g = gs[i];
+      if (g === '\n'){ if (curArr.length){ lines.push(curArr.join('')); curArr = []; } continue; }
+      if (/^\s$/.test(g)){
+        if (!curArr.length) continue;
+        if (measureTextW(curArr.join('') + g, font) > maxW){ lines.push(curArr.join('')); curArr = []; continue; }
+        curArr.push(g); continue;
+      }
+      if (curArr.length && measureTextW(curArr.join('') + g, font) > maxW){
+        if (isClosingPunct(g) && curArr.length > 1){
+          var carry = curArr.pop(); // carry the preceding grapheme down with its punctuation
+          lines.push(curArr.join(''));
+          curArr = [carry, g];
+        } else {
+          lines.push(curArr.join(''));
+          curArr = [g];
+        }
+      } else curArr.push(g);
     }
-    if (cur) lines.push(cur);
+    if (curArr.length) lines.push(curArr.join(''));
     return lines;
   }
+  var cur = '';
   var words = s.split(' ');
-  for (var j=0;j<words.length;j++){
+  for (var j = 0; j < words.length; j++){
     var w = words[j];
     var test = cur ? cur + ' ' + w : w;
-    if (c.measureText(test).width <= maxW || !cur){
-      if (c.measureText(test).width > maxW && !cur){
-        var piece = '';
-        for (var k=0;k<w.length;k++){
-          if (c.measureText(piece + w[k]).width > maxW && piece){ lines.push(piece); piece = w[k]; }
-          else piece += w[k];
-        }
-        cur = piece;
-      } else cur = test;
-    } else { lines.push(cur); cur = w; }
+    if (measureTextW(test, font) <= maxW){ cur = test; continue; }
+    if (cur){ lines.push(cur); cur = ''; }
+    if (measureTextW(w, font) <= maxW){ cur = w; continue; }
+    // a single word longer than the line: break it by grapheme cluster (never inside an emoji sequence)
+    var wg = splitGraphemes(w), piece = '';
+    for (var k = 0; k < wg.length; k++){
+      var t2 = piece + wg[k];
+      if (piece !== '' && measureTextW(t2, font) > maxW){ lines.push(piece); piece = wg[k]; }
+      else piece = t2;
+    }
+    cur = piece;
   }
   if (cur) lines.push(cur);
   return lines;
+}
+
+/* Draw one line from an explicit left x — always textAlign='left' (never center/right,
+   which some Safari builds misplace for emoji), no fillText maxWidth squeezing. */
+function drawLineLeft(x, text, x0, y, font, color, baseline, tag){
+  x.save();
+  x.font = font; x.fillStyle = color;
+  x.textAlign = 'left'; x.textBaseline = baseline || 'alphabetic'; x.direction = 'ltr';
+  x.fillText(text, x0, y);
+  x.restore();
+  if (_drawLog){
+    var w = measureTextW(text, font);
+    _drawLog.push({ tag: tag || '', text: String(text), x0: Math.round(x0 * 10) / 10, x1: Math.round((x0 + w) * 10) / 10, y: y, font: font });
+  }
+}
+function drawLineCentered(x, text, cx, y, font, color, baseline, tag){
+  var w = measureTextW(text, font);
+  drawLineLeft(x, text, cx - w / 2, y, font, color, baseline, tag);
+  return w;
 }
 
 function fillEllipse(c, x, y, rx, ry, rot, fill, stroke, lw){
@@ -3437,15 +3615,25 @@ function drawCorner(c, cx, cy, dx, dy){
   c.restore();
 }
 
-function buildTalismanCanvas(){
-  var W = 1080, H = 1440;
+function buildTalismanCanvas(opt){
+  opt = opt || {};
+  var W = CARD_W, H = CARD_H;
   var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   var x = cv.getContext('2d');
-  var F = state.fortune; if (!F) return cv;
-  var fl = F[curLang] || F.ko;
-  var catName = L.cats[state.cat].name;
-  var name = resolveName();
-  var charBreak = (curLang === 'ja' || curLang === 'zh');
+  var F = opt.fortune || state.fortune; if (!F) return cv;
+  var lang = opt.lang || curLang;
+  var Lc = I18N[lang] || L;
+  var fl = F[lang] || F.ko;
+  var catKey = opt.cat || state.cat;
+  var catName = (Lc.cats && Lc.cats[catKey] ? Lc.cats[catKey].name : L.cats[catKey].name);
+  var name = (opt.name != null) ? String(opt.name) : (String(state.nick || '').trim() || Lc.defaultName);
+  var charBreak = (lang === 'ja' || lang === 'zh');
+  _drawLog = [];
+
+  // fresh canvas state every draw (fonts finish loading later and redraw on the same page)
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.clearRect(0, 0, W, H);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.direction = 'ltr';
 
   // background
   var bg = x.createLinearGradient(0, 0, 0, H);
@@ -3462,17 +3650,14 @@ function buildTalismanCanvas(){
   x.strokeStyle = '#D9A23A'; x.lineWidth = 8; rrect(x, 26, 26, W - 52, H - 52, 40); x.stroke();
   x.strokeStyle = 'rgba(217,162,58,.42)'; x.lineWidth = 3; rrect(x, 46, 46, W - 92, H - 92, 30); x.stroke();
 
-  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-
   // header
-  x.fillStyle = '#8E4A15'; x.font = cardBodyFont(800, 32);
-  x.fillText(L.cardHeader, W / 2, 96, 900);
+  drawLineCentered(x, Lc.cardHeader, W / 2, 96,
+    cardBodyFont(800, fitBodyFont(Lc.cardHeader, CARD_SAFE_W, 800, 32, lang), lang), '#8E4A15', 'alphabetic', 'header');
 
   // name title
-  var tt = tpl(L.resTitle, {name: name, cat: catName});
-  var tpx = fitTitleFont(x, tt, 920, 44);
-  x.fillStyle = '#B62E20'; x.font = cardTitleFont(tpx);
-  x.fillText(tt, W / 2, 148, 920);
+  var tt = tpl(Lc.resTitle, {name: name, cat: catName});
+  var tpx = fitTitleFont(tt, CARD_SAFE_W, 44, lang);
+  drawLineCentered(x, tt, W / 2, 148, cardTitleFont(tpx, lang), '#B62E20', 'alphabetic', 'nameTitle');
 
   // ===== red talisman panel =====
   var px = 170, py = 170, pw = 740, ph = 644;
@@ -3489,19 +3674,17 @@ function buildTalismanCanvas(){
   drawCorner(x, px + 34, py + ph - 34, 1, -1);
   drawCorner(x, px + pw - 34, py + ph - 34, -1, -1);
 
-  x.fillStyle = '#FFE08A'; x.font = cardTitleFont(88);
-  x.fillText('2027', W / 2, py + 116, 560);
+  drawLineCentered(x, '2027', W / 2, py + 116, cardTitleFont(88, lang), '#FFE08A', 'alphabetic', 'year');
 
   x.save();
   x.shadowColor = 'rgba(60,0,0,.35)'; x.shadowOffsetY = 5; x.shadowBlur = 0;
-  x.fillStyle = '#FFD45A'; x.font = sealFont(158);
-  x.fillText('大吉', W / 2, py + 282, 520);
+  drawLineCentered(x, '大吉', W / 2, py + 282, sealFont(158), '#FFD45A', 'alphabetic', 'seal');
   x.restore();
 
   drawSheep(x, W / 2, py + 420, 0.98);
 
-  x.fillStyle = '#FFE08A'; x.font = cardBodyFont(800, 30);
-  x.fillText(L.cardTalisman, W / 2, py + ph - 44, 560);
+  drawLineCentered(x, Lc.cardTalisman, W / 2, py + ph - 44,
+    cardBodyFont(800, fitBodyFont(Lc.cardTalisman, 560, 800, 30, lang), lang), '#FFE08A', 'alphabetic', 'talisman');
 
   // ===== score pill =====
   var sw = 620, sh = 82, sx = (W - sw) / 2, sy = 836;
@@ -3509,30 +3692,42 @@ function buildTalismanCanvas(){
   sg.addColorStop(0, '#F0644A'); sg.addColorStop(1, '#B62E20');
   x.fillStyle = sg; rrect(x, sx, sy, sw, sh, 41); x.fill();
   x.strokeStyle = '#F3C64A'; x.lineWidth = 5; rrect(x, sx, sy, sw, sh, 41); x.stroke();
-  var scoreTxt = L.cardScoreL + '  ' + F.score + ' / 100';
-  var spx = fitBodyFont(x, scoreTxt, sw - 70, 800, 34);
-  x.fillStyle = '#FFE08A'; x.font = cardBodyFont(spx);
-  x.fillText(scoreTxt, W / 2, sy + 54, sw - 70);
+  var scoreTxt = Lc.cardScoreL + '  ' + F.score + ' / 100';
+  var spx = fitBodyFont(scoreTxt, sw - 70, 800, 34, lang);
+  drawLineCentered(x, scoreTxt, W / 2, sy + 54, cardBodyFont(800, spx, lang), '#FFE08A', 'alphabetic', 'score');
 
-  // ===== fortune title =====
+  // ===== fortune title (emoji + title) =====
   var ft = F.emoji + ' ' + fl.title;
-  var fpx = fitTitleFont(x, ft, 900, 48);
-  x.fillStyle = '#8E1B1B'; x.font = cardTitleFont(fpx);
-  x.fillText(ft, W / 2, 994, 900);
-
-  // ===== prophecy line =====
-  var fs = 35;
-  x.font = cardBodyFont(600, fs);
-  var lines = wrapLines(x, fl.line, 880, charBreak);
-  while (lines.length > 3 && fs > 22){
-    fs -= 2; x.font = cardBodyFont(600, fs);
-    lines = wrapLines(x, fl.line, 880, charBreak);
+  var fpx = fitTitleFont(ft, CARD_SAFE_W, 48, lang);
+  var titleFont = cardTitleFont(fpx, lang);
+  var titleLines = [ft], titleLh = Math.round(fpx * 1.24);
+  if (measureTextW(ft, titleFont) > CARD_SAFE_W){
+    // rare last resort (very long title at the minimum font): split into two centered lines
+    var tWrap = wrapLines(ft, titleFont, CARD_SAFE_W, true);
+    if (tWrap.length >= 2) titleLines = [tWrap[0], tWrap.slice(1).join('')];
   }
-  x.fillStyle = '#4A2C1A';
+  var twoTitleLines = titleLines.length > 1;
+  for (var ti = 0; ti < titleLines.length && ti < 2; ti++){
+    drawLineCentered(x, titleLines[ti], W / 2, (twoTitleLines ? 976 : 994) + ti * titleLh, titleFont, '#8E1B1B', 'alphabetic', 'title');
+  }
+
+  // ===== prophecy (multi-line, auto-fit, never wider than CARD_BODY_W) =====
+  var fs = 35;
+  var bodyFont = cardBodyFont(600, fs, lang);
+  var lines = wrapLines(fl.line, bodyFont, CARD_BODY_W, charBreak);
+  while (lines.length > 3 && fs > 22){
+    fs -= 2; bodyFont = cardBodyFont(600, fs, lang);
+    lines = wrapLines(fl.line, bodyFont, CARD_BODY_W, charBreak);
+  }
+  while (lines.length > 4 && fs > 14){
+    fs -= 2; bodyFont = cardBodyFont(600, fs, lang);
+    lines = wrapLines(fl.line, bodyFont, CARD_BODY_W, charBreak);
+  }
   var lh = Math.round(fs * 1.28);
-  var startY = 1048;
-  for (var li=0; li<Math.min(lines.length, 3); li++){
-    x.fillText(lines[li], W / 2, startY + li * lh);
+  var startY = 1048 + (twoTitleLines ? 14 : 0);
+  var maxLines = (lines.length > 3) ? 4 : 3;
+  for (var li=0; li<Math.min(lines.length, maxLines); li++){
+    drawLineCentered(x, lines[li], W / 2, startY + li * lh, bodyFont, '#4A2C1A', 'alphabetic', 'line');
   }
 
   // divider
@@ -3542,9 +3737,9 @@ function buildTalismanCanvas(){
   // ===== lucky cells =====
   var col = COLORS[F.color], it = ITEMS[F.item];
   var cells = [
-    { label: L.cardColorL, text: col[curLang], color: col.hex },
-    { label: L.cardNumberL, text: String(F.num) },
-    { label: L.cardItemL, text: it.emoji + ' ' + it[curLang] }
+    { label: Lc.cardColorL, text: col[lang], color: col.hex },
+    { label: Lc.cardNumberL, text: String(F.num) },
+    { label: Lc.cardItemL, text: it.emoji + ' ' + it[lang] }
   ];
   var cw = 300, gap = 24, cy = 1186, ch = 114;
   var x0 = (W - (cw * 3 + gap * 2)) / 2;
@@ -3552,30 +3747,33 @@ function buildTalismanCanvas(){
     var cx = x0 + ci * (cw + gap), ccx = cx + cw / 2;
     x.fillStyle = '#FFFBF2'; rrect(x, cx, cy, cw, ch, 22); x.fill();
     x.strokeStyle = '#EAC38F'; x.lineWidth = 4; rrect(x, cx, cy, cw, ch, 22); x.stroke();
-    x.fillStyle = '#9A6B3F'; x.font = cardBodyFont(700, 24);
-    x.fillText(cells[ci].label, ccx, cy + 38, cw - 30);
 
-    var vfs = 30; x.font = cardTitleFont(vfs);
-    while (x.measureText(cells[ci].text).width > cw - 36 && vfs > 18){ vfs -= 2; x.font = cardTitleFont(vfs); }
-    var tw = x.measureText(cells[ci].text).width;
-    x.fillStyle = '#5A2D12';
-    if (cells[ci].color){
-      var total = tw + 34, sxx = ccx - total / 2;
-      x.beginPath(); x.arc(sxx + 12, cy + 76, 12, 0, Math.PI * 2);
+    var lfs = fitBodyFont(cells[ci].label, cw - 30, 700, 24, lang);
+    drawLineCentered(x, cells[ci].label, ccx, cy + 38, cardBodyFont(700, lfs, lang), '#9A6B3F', 'alphabetic', 'cellLabel');
+
+    var dotR = 12, dotGap = 10, hasDot = !!cells[ci].color;
+    var avail = cw - 36 - (hasDot ? (dotR * 2 + dotGap) : 0);
+    var vfs = 30, vfont = cardTitleFont(vfs, lang);
+    while (measureTextW(cells[ci].text, vfont) > avail && vfs > 14){
+      vfs -= 2; vfont = cardTitleFont(vfs, lang);
+    }
+    var tw = measureTextW(cells[ci].text, vfont);
+    if (hasDot){
+      var startX = ccx - (dotR * 2 + dotGap + tw) / 2;
+      x.save();
+      x.beginPath(); x.arc(startX + dotR, cy + 76, dotR, 0, Math.PI * 2);
       x.fillStyle = cells[ci].color; x.fill();
       x.strokeStyle = 'rgba(90,45,18,.3)'; x.lineWidth = 3; x.stroke();
-      x.fillStyle = '#5A2D12';
-      x.textAlign = 'left';
-      x.fillText(cells[ci].text, sxx + 34, cy + 86, cw - 36);
-      x.textAlign = 'center';
+      x.restore();
+      drawLineLeft(x, cells[ci].text, startX + dotR * 2 + dotGap, cy + 86, vfont, '#5A2D12', 'alphabetic', 'cellValue');
     } else {
-      x.fillText(cells[ci].text, ccx, cy + 86, cw - 36);
+      drawLineCentered(x, cells[ci].text, ccx, cy + 86, vfont, '#5A2D12', 'alphabetic', 'cellValue');
     }
   }
 
   // footer
-  x.fillStyle = '#A57345'; x.font = cardBodyFont(700, 22);
-  x.fillText(L.cardFooter, W / 2, 1356, 940);
+  drawLineCentered(x, Lc.cardFooter, W / 2, 1356,
+    cardBodyFont(700, fitBodyFont(Lc.cardFooter, CARD_SAFE_W, 700, 22, lang), lang), '#A57345', 'alphabetic', 'footer');
 
   return cv;
 }
@@ -3589,7 +3787,9 @@ function ensureFonts(){
         document.fonts.load('800 30px "Noto Sans JP"'),
         document.fonts.load('800 30px "Noto Sans TC"'),
         document.fonts.load('900 40px "Noto Sans KR"')
-      ]).then(function(){ return document.fonts.ready; }).catch(function(){});
+      ]).then(function(){ return document.fonts.ready; }).then(function(){
+        resetMeasureCache(); // widths measured while web fonts were still loading are no longer valid
+      }).catch(function(){});
     }
   } catch(e){}
   return Promise.resolve();
@@ -3760,19 +3960,20 @@ window.__nylCheck = function(){
       for (var li = 0; li < langs.length; li++){
         var lg = langs[li], fl = F[lg];
         if (!fl || !fl.title || !fl.line || !fl.tip){ out.problems.push(F.id + ' ' + lg + ' missing'); continue; }
-        var prev = curLang;
-        curLang = lg;
-        var cv = document.createElement('canvas'), c = cv.getContext('2d');
-        var fs = 35; c.font = cardBodyFont(600, fs);
+        var fs = 35;
+        var bf = cardBodyFont(600, fs, lg);
         var charBreak = (lg === 'ja' || lg === 'zh');
-        var lines = wrapLines(c, fl.line, 880, charBreak);
-        while (lines.length > 3 && fs > 22){ fs -= 2; c.font = cardBodyFont(600, fs); lines = wrapLines(c, fl.line, 880, charBreak); }
+        var lines = wrapLines(fl.line, bf, CARD_BODY_W, charBreak);
+        while (lines.length > 3 && fs > 22){ fs -= 2; bf = cardBodyFont(600, fs, lg); lines = wrapLines(fl.line, bf, CARD_BODY_W, charBreak); }
         if (lines.length > 3) out.problems.push(F.id + ' ' + lg + ' line overflow (' + lines.length + ' lines @' + fs + 'px)');
         if (fs < 28) out.problems.push(F.id + ' ' + lg + ' line font small (' + fs + 'px)');
+        for (var k = 0; k < lines.length; k++){
+          if (measureTextW(lines[k], bf) > CARD_BODY_W + 0.5) out.problems.push(F.id + ' ' + lg + ' line wider than ' + CARD_BODY_W);
+        }
         var ttxt = F.emoji + ' ' + fl.title;
-        var tpx = fitTitleFont(c, ttxt, 900, 48);
+        var tpx = fitTitleFont(ttxt, CARD_SAFE_W, 48, lg);
         if (tpx < 30) out.problems.push(F.id + ' ' + lg + ' title small (' + tpx + 'px)');
-        curLang = prev;
+        if (measureTextW(ttxt, cardTitleFont(tpx, lg)) > CARD_SAFE_W + 0.5) out.problems.push(F.id + ' ' + lg + ' title wider than ' + CARD_SAFE_W);
       }
     }
   }
@@ -3781,6 +3982,25 @@ window.__nylCheck = function(){
 };
 window.__nylCardDataUrl = function(){
   try { return buildTalismanCanvas().toDataURL('image/png'); } catch(e){ return null; }
+};
+function findFortune(cat, id){
+  var list = FORTUNES[cat] || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+  return null;
+}
+/* read-only render helpers for verification: any card, any language, any name */
+window.__nylCardDataUrlFor = function(cat, id, lang, name){
+  try {
+    var F = findFortune(cat, id); if (!F) return null;
+    return buildTalismanCanvas({fortune: F, lang: lang || curLang, cat: cat, name: name}).toDataURL('image/png');
+  } catch(e){ return null; }
+};
+window.__nylCardLayoutFor = function(cat, id, lang, name){
+  try {
+    var F = findFortune(cat, id); if (!F) return null;
+    buildTalismanCanvas({fortune: F, lang: lang || curLang, cat: cat, name: name});
+    return _drawLog ? _drawLog.slice() : [];
+  } catch(e){ return null; }
 };
 
 })();
