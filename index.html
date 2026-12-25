@@ -322,6 +322,27 @@ html[lang="ja"] .cp-btn, html[lang^="zh"] .cp-btn, html[lang="ja"] .cp-title, ht
   max-width:88vw; text-align:center; box-shadow:0 6px 18px rgba(0,0,0,.3);
 }
 #toast.show{opacity:1; transform:translate(-50%, 0);}
+
+/* ===== iOS save fallback modal (long-press to save) ===== */
+html.modal-open, html.modal-open body{overflow:hidden;}
+#save-modal{
+  position:fixed; inset:0; z-index:120; display:none;
+  background:rgba(30,14,8,.84); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  padding:14px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+}
+#save-modal.open{display:flex; align-items:center; justify-content:center;}
+.save-modal-inner{
+  width:100%; max-width:420px; margin:auto; padding:16px 14px 14px; border-radius:22px;
+  background:var(--paper); border:2px solid var(--gold-l); text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.save-modal-title{font-family:var(--font-title); font-size:17px; color:#B62E20; margin:0 0 6px; letter-spacing:.2px;}
+.save-modal-tip{font-size:15px; font-weight:800; color:var(--ink); margin:0 0 10px; line-height:1.45; word-break:keep-all;}
+.save-modal-imgwrap{width:100%; max-width:340px; margin:0 auto; padding:8px; border-radius:16px; background:#FFF6E6; border:1.5px dashed var(--line);}
+.save-modal-imgwrap img{display:block; width:100%; height:auto; max-height:58vh; max-height:58svh; object-fit:contain; border-radius:10px; -webkit-touch-callout:default; -webkit-user-drag:none;}
+.save-modal-sub{font-size:12px; font-weight:700; color:#8E4A15; margin:9px 0 0; line-height:1.4; word-break:keep-all;}
+.save-modal-close{margin-top:12px; padding:14px; font-size:17px;}
+html[lang="ja"] .save-modal-title, html[lang^="zh"] .save-modal-title{font-family:var(--font-body); font-weight:800;}
 </style>
 </head>
 <body>
@@ -456,6 +477,19 @@ html[lang="ja"] .cp-btn, html[lang^="zh"] .cp-btn, html[lang="ja"] .cp-title, ht
   </main>
 
   <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- iOS in-app browser: long-press the image to save to Photos -->
+<div id="save-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" aria-hidden="true">
+  <div class="save-modal-inner">
+    <p class="save-modal-title" id="save-modal-title" data-i18n="saveModalTitle">부적 이미지 저장</p>
+    <p class="save-modal-tip" data-i18n="saveModalTip">이미지를 꾹 눌러 사진 앱에 저장하세요!</p>
+    <div class="save-modal-imgwrap">
+      <img id="save-modal-img" alt="행운 부적">
+    </div>
+    <p class="save-modal-sub" data-i18n="saveModalSub">이미지를 길게 누르면 「사진에 저장」 메뉴가 떠요</p>
+    <button type="button" id="save-modal-close" class="btn-primary save-modal-close" data-i18n="saveModalClose">닫기</button>
+  </div>
 </div>
 
 <script>
@@ -2664,6 +2698,8 @@ var I18N = {
     saveBtn:'📥 부적 이미지 저장', againBtn:'🔄 다시 뽑기',
     cardMaking:'부적을 그리는 중…', previewFail:'부적 미리보기를 만들지 못했어요',
     savedToast:'부적 이미지가 저장됐어요! 🧧', saveFail:'부적 저장에 실패했어요 😢',
+    saveModalTitle:'부적 이미지 저장', saveModalTip:'이미지를 꾹 눌러 사진 앱에 저장하세요!',
+    saveModalSub:'이미지를 길게 누르면 「사진에 저장」 메뉴가 떠요', saveModalClose:'닫기',
     cardHeader:'2027 정미년 · 붉은 양의 해',
     cardTalisman:'행운 부적',
     cardScoreL:'운세 지수', cardColorL:'행운의 색', cardNumberL:'행운의 숫자', cardItemL:'행운의 아이템',
@@ -2710,6 +2746,8 @@ filePrefix:'2027_부적_'
     saveBtn:'📥 Save Talisman Image', againBtn:'🔄 Draw Again',
     cardMaking:'Drawing your talisman…', previewFail:'Could not preview the talisman',
     savedToast:'Talisman image saved! 🧧', saveFail:'Could not save the talisman 😢',
+    saveModalTitle:'Save Talisman Image', saveModalTip:'Press and hold the image to save it to your Photos!',
+    saveModalSub:'Long-press the image, then tap “Save to Photos”', saveModalClose:'Close',
     cardHeader:'2027 · Year of the Red Sheep',
     cardTalisman:'Lucky Talisman',
     cardScoreL:'Fortune Score', cardColorL:'Lucky Color', cardNumberL:'Lucky Number', cardItemL:'Lucky Item',
@@ -2756,6 +2794,8 @@ filePrefix:'2027_talisman_'
     saveBtn:'📥 お守り画像を保存', againBtn:'🔄 もう一度引く',
     cardMaking:'お守りを描いています…', previewFail:'お守りのプレビューを作れませんでした',
     savedToast:'お守り画像を保存しました！🧧', saveFail:'お守りの保存に失敗しました 😢',
+    saveModalTitle:'お守り画像を保存', saveModalTip:'画像を長押しして写真アプリに保存してください！',
+    saveModalSub:'画像を長押しすると「写真に保存」メニューが表示されます', saveModalClose:'閉じる',
     cardHeader:'2027 丁未年・赤い羊の年',
     cardTalisman:'開運お守り',
     cardScoreL:'運勢指数', cardColorL:'ラッキーカラー', cardNumberL:'ラッキーナンバー', cardItemL:'ラッキーアイテム',
@@ -2802,6 +2842,8 @@ filePrefix:'2027_お守り_'
     saveBtn:'📥 儲存護身符圖片', againBtn:'🔄 再抽一次',
     cardMaking:'正在繪製護身符…', previewFail:'無法產生護身符預覽',
     savedToast:'護身符圖片已儲存！🧧', saveFail:'護身符儲存失敗 😢',
+    saveModalTitle:'儲存護身符圖片', saveModalTip:'長按圖片即可儲存到相簿！',
+    saveModalSub:'長按圖片後，選擇「儲存到相簿」即可', saveModalClose:'關閉',
     cardHeader:'2027 丁未年・赤羊之年',
     cardTalisman:'開運護身符',
     cardScoreL:'運勢指數', cardColorL:'幸運色', cardNumberL:'幸運數字', cardItemL:'幸運小物',
@@ -2885,6 +2927,9 @@ var btnSave = $('#btn-save');
 var btnAgain = $('#btn-again');
 var btnHome = $('#btn-home');
 var toastEl = $('#toast');
+var saveModal = $('#save-modal');
+var saveModalImg = $('#save-modal-img');
+var saveModalClose = $('#save-modal-close');
 var langBtns = document.querySelectorAll('.lang-btn');
 var ringAnim = null;
 
@@ -3206,6 +3251,7 @@ function startFlow(){
 }
 
 function goHome(){
+  if (saveModal && saveModal.classList.contains('open')) closeSaveModal();
   state.picked = -1;
   state.shaken = false;
   state.fortune = null;
@@ -3284,6 +3330,7 @@ function animateScore(score){
 
 function renderResult(){
   fillResultUI();
+  state.cardUrl = null; state.cardBlob = null; state.canvas = null;
   cardThumb.classList.remove('has-img');
   cardThumb.textContent = L.cardMaking;
   ensureFonts().then(function(){
@@ -3802,6 +3849,12 @@ function refreshCardPreview(){
     state.canvas = cv;
     var url = cv.toDataURL('image/png');
     state.cardUrl = url;
+    state.cardBlob = null;
+    if (cv.toBlob){
+      cv.toBlob(function(blob){
+        if (blob && state.cardUrl === url) state.cardBlob = blob;
+      }, 'image/png');
+    }
     cardThumb.classList.add('has-img');
     cardThumb.innerHTML = '<img id="card-preview" alt="talisman card" src="' + url + '">';
   } catch(e){
@@ -3809,15 +3862,107 @@ function refreshCardPreview(){
   }
 }
 
-function downloadTalisman(){
+function talismanFileName(){
+  var safeName = resolveName().replace(/[\\/:*?"<>|\s]/g, '').replace(/[·・]/g, '_') || 'me';
+  var safeCat = L.cats[state.cat].name.replace(/[\\/:*?"<>|\s·・]/g, '_');
+  return L.filePrefix + safeName + '_' + safeCat + '.png';
+}
+
+function isIOSDevice(){
+  var ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/.test(ua)) return true;
+  // iPadOS 13+ reports MacIntel with touch support
+  return (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+}
+
+/* iOS in-app browsers (Threads/Instagram etc.) cannot use <a download>:
+   show the PNG full-screen so a long-press opens the native “Save to Photos” menu. */
+function openSaveModal(){
   if (!state.fortune) return;
-  ga('luck_save', {category: state.cat, lang: curLang});
+  try {
+    if (!state.cardUrl) refreshCardPreview();
+    if (!state.cardUrl){ toast(L.saveFail); return; }
+    saveModalImg.src = state.cardUrl;
+    saveModalImg.alt = L.cardTalisman;
+    saveModal.classList.add('open');
+    saveModal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('modal-open');
+    if (saveModalClose && saveModalClose.focus) { try { saveModalClose.focus({preventScroll:true}); } catch(e){} }
+  } catch(e){
+    toast(L.saveFail);
+  }
+}
+
+function closeSaveModal(){
+  if (!saveModal) return;
+  saveModal.classList.remove('open');
+  saveModal.setAttribute('aria-hidden', 'true');
+  document.documentElement.classList.remove('modal-open');
+  if (saveModalImg) saveModalImg.removeAttribute('src');
+  if (state.screen === 'result' && btnSave && btnSave.focus) { try { btnSave.focus({preventScroll:true}); } catch(e){} }
+}
+
+function shareTalismanIOS(blob){
+  var file = null;
+  try { file = new File([blob], talismanFileName(), {type:'image/png'}); } catch(e){ file = null; }
+  if (!file || !navigator.share || !navigator.canShare){ openSaveModal(); return; }
+  var can = false;
+  try { can = !!navigator.canShare({files:[file]}); } catch(e){ can = false; }
+  if (!can){ openSaveModal(); return; }
+  var shared = null;
+  try {
+    shared = navigator.share({files:[file], title: document.title});
+  } catch(e){
+    if (e && e.name === 'AbortError') return; // user cancelled
+    openSaveModal(); return;
+  }
+  if (shared && typeof shared.then === 'function'){
+    shared.then(function(){
+      toast(L.savedToast);
+    }).catch(function(err){
+      if (err && err.name === 'AbortError') return; // user cancelled the share sheet
+      openSaveModal();
+    });
+  } else {
+    toast(L.savedToast);
+  }
+}
+
+function saveTalismanIOS(){
+  if (state.cardBlob){ shareTalismanIOS(state.cardBlob); return; }
+  // blob not cached yet: build fresh (if the gesture is lost, share rejects -> long-press modal)
   ensureFonts().then(function(){
     try {
       var cv = buildTalismanCanvas();
-      var safeName = resolveName().replace(/[\\/:*?"<>|\s]/g, '').replace(/[·・]/g, '_') || 'me';
-      var safeCat = L.cats[state.cat].name.replace(/[\\/:*?"<>|\s·・]/g, '_');
-      var fname = L.filePrefix + safeName + '_' + safeCat + '.png';
+      state.canvas = cv;
+      var url = cv.toDataURL('image/png');
+      state.cardUrl = url;
+      if (cv.toBlob){
+        cv.toBlob(function(blob){
+          if (blob && state.cardUrl === url) state.cardBlob = blob;
+          if (blob) shareTalismanIOS(blob);
+          else openSaveModal();
+        }, 'image/png');
+      } else {
+        openSaveModal();
+      }
+    } catch(e){
+      openSaveModal();
+    }
+  });
+}
+
+function downloadTalisman(){
+  if (!state.fortune) return;
+  ga('luck_save', {category: state.cat, lang: curLang});
+  if (isIOSDevice()){
+    saveTalismanIOS();
+    return;
+  }
+  ensureFonts().then(function(){
+    try {
+      var cv = buildTalismanCanvas();
+      var fname = talismanFileName();
       function trigger(href, revoke){
         var a = document.createElement('a');
         a.href = href; a.download = fname;
@@ -3890,6 +4035,11 @@ btnAgain.addEventListener('click', function(){
   enterDraw(true);
 });
 btnSave.addEventListener('click', downloadTalisman);
+saveModalClose.addEventListener('click', closeSaveModal);
+saveModal.addEventListener('click', function(e){ if (e.target === saveModal) closeSaveModal(); });
+document.addEventListener('keydown', function(e){
+  if ((e.key === 'Escape' || e.key === 'Esc') && saveModal.classList.contains('open')) closeSaveModal();
+});
 var tbLinks = document.querySelectorAll('.tb-btn');
 for (var tb=0; tb<tbLinks.length; tb++){
   (function(a){
